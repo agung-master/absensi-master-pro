@@ -51,8 +51,8 @@ html.dark{color-scheme:dark;--bg:#0a1120;--surface:#111b2e;--surface2:#17243b;--
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>tailwind.config={theme:{extend:{colors:{primary:'rgb(var(--p) / <alpha-value>)',secondary:'#f8fafc'}}}}</script>
 <style>
@@ -1954,7 +1954,7 @@ document.addEventListener('DOMContentLoaded',function(){
 // ============================================================
 // KONFIGURASI = TEMPEL DISINI
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUPCeWPqBs-W8_0xvJUI3lLQseIhIopMzYnWqKOFw-UkW0JrK2C7fdkLNrzaBJCv2SdA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw76JpQNL3Ry4VhFmAz8E6AhokydQx-esF8DMKwMMnvw2Nxw2HdrvvJcqZBVteQr7scRg/exec";
 const SETTINGS_CACHE_KEY = 'hris_settings_cache_v2';
 const SETTINGS_CACHE_TTL_MS = 5 * 60 * 1000;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
@@ -1974,8 +1974,10 @@ const SESSION_TOKEN_KEY = 'absenPro_session';
 let _lastRejToast = 0;
 window.addEventListener('unhandledrejection', function(ev) {
   try {
-    ev.preventDefault();
     console.error('Unhandled rejection:', ev.reason);
+    const rs = ev.reason, msg = String((rs && rs.message) || rs || '');
+    if (!(rs instanceof TypeError || /fetch|network|load failed|timeout|json/i.test(msg))) return;
+    ev.preventDefault();
     const now = Date.now();
     if (now - _lastRejToast < 5000) return;   // cegah toast beruntun
     _lastRejToast = now;
@@ -2016,7 +2018,7 @@ function getSessionToken() { try { return localStorage.getItem(SESSION_TOKEN_KEY
       if (url.indexOf(APPS_SCRIPT_URL) === 0) {
         const token = getSessionToken(), dev = getDeviceId();
         if (init && typeof init.body === 'string') {
-          const body = JSON.parse(init.body);
+          let body = null; try { body = JSON.parse(init.body); } catch (eB) {}
           if (body && typeof body === 'object') {
             if (!body.sessionToken) body.sessionToken = token;
             body.deviceId = dev;
@@ -2040,12 +2042,18 @@ function getSessionToken() { try { return localStorage.getItem(SESSION_TOKEN_KEY
         }
         return _base.then(res => {
           try {
-            res.clone().json().then(j => {
-              if (j && (j.code === 'SESSION_INVALID' || j.code === 'SESSION_EXPIRED') && typeof currentUser !== 'undefined' && currentUser) {
-                showToast(j.message || 'Sesi berakhir. Silakan login ulang.', 'warning');
-                handleLogout(true);
-              }
-            }).catch(() => {});
+            const _oj = res.json.bind(res);
+            res.json = function() {
+              return _oj().then(j => {
+                try {
+                  if (j && (j.code === 'SESSION_INVALID' || j.code === 'SESSION_EXPIRED') && typeof currentUser !== 'undefined' && currentUser) {
+                    showToast(j.message || 'Sesi berakhir. Silakan login ulang.', 'warning');
+                    handleLogout(true);
+                  }
+                } catch (e) {}
+                return j;
+              });
+            };
           } catch (e) {}
           return res;
         });
@@ -2340,8 +2348,7 @@ function handleLogin(e) {
     .then(res => res.json()).then(res => {
       if (res.status === "success") {
         currentUser = res.user;
-        localStorage.setItem(SESSION_TOKEN_KEY, res.sessionToken || '');
-        localStorage.setItem('absenPro_user', JSON.stringify(currentUser));
+        try { localStorage.setItem(SESSION_TOKEN_KEY, res.sessionToken || ''); localStorage.setItem('absenPro_user', JSON.stringify(currentUser)); } catch (eLS) {}
         invalidateSettingsLocalCache();
         clearAllCache();
         document.getElementById('login-error').classList.add('hidden');
@@ -2388,7 +2395,7 @@ function mergeServerUser(u) {
   if (!u || !currentUser) return;
   const hrChanged = !!currentUser.isHr !== !!u.isHr;
   currentUser = Object.assign({}, currentUser, u);
-  localStorage.setItem('absenPro_user', JSON.stringify(currentUser));
+  try { localStorage.setItem('absenPro_user', JSON.stringify(currentUser)); } catch (eLS) {}
   if (hrChanged && document.getElementById('beranda-page') && !document.getElementById('beranda-page').classList.contains('hidden')) location.reload();
 }
 
