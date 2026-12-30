@@ -1954,11 +1954,11 @@ document.addEventListener('DOMContentLoaded',function(){
 // ============================================================
 // KONFIGURASI = TEMPEL DISINI
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEgwtcGiChmm-gL3eRWMXFipNHRWiiqRWoIzyyJl_5GifXRBr4SyHmJNxb37ts4YwJ4Q/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2xxHTJ2qVdvcSSLtxvy7UEtaDY2jsSWmJuFL0ii7O3d1gSYcSvlc04AI7m0Z-wWx2VA/exec";
 const SETTINGS_CACHE_KEY = 'hris_settings_cache_v2';
 const SETTINGS_CACHE_TTL_MS = 5 * 60 * 1000;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
-const HEARTBEAT_INTERVAL_MS = 2 * 60 * 1000;   // dulu 60 dtk
+const HEARTBEAT_INTERVAL_MS = 4 * 60 * 1000;   // 4 menit (aman di bawah idle 15 menit; hemat 50% trafik latar saat 40 tab aktif)
 const DEVICE_ID_KEY = 'absenPro_device_id';
 const SESSION_TOKEN_KEY = 'absenPro_session';
 (function fillRiwayatYears() {
@@ -2670,6 +2670,7 @@ function refreshIzinKeluarButtonState(force) {
   return fetch(`${APPS_SCRIPT_URL}?action=getMyTodayStatus&nik=${encodeURIComponent(currentUser.nik)}`)
     .then(r => r.json()).then(res => {
       if (res.status !== 'success') return;
+      _todayStatusFetchedAt = Date.now();
       todayStatusCache = res.data;
       setCached('todayStatus', res.data, undefined, SHORT_CACHE_TTL);
       applyTodayStatusUI(res.data);
@@ -2724,28 +2725,42 @@ function newReqId() { return 'r' + Date.now().toString(36) + Math.random().toStr
 function sleepMs(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
 function postJsonWithRetry(payload, opts) {
   opts = opts || {};
-  const maxAttempts = opts.maxAttempts || 3;
-  const timeoutMs = opts.timeoutMs || 60000;
+  const maxAttempts = opts.maxAttempts || 4;
+  const timeoutMs = opts.timeoutMs || 45000;
   let retried = false;
+  let curPayload = payload;
   function attempt(n) {
     const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     const to = setTimeout(function() { if (ctrl) ctrl.abort(); }, timeoutMs);
-    const init = { method: "POST", body: JSON.stringify(payload) };
+    const init = { method: "POST", body: JSON.stringify(curPayload) };
     if (ctrl) init.signal = ctrl.signal;
-    function again() {
+    function again(isBusy, nextPayload) {
       retried = true;
+      if (nextPayload) curPayload = nextPayload;
       if (opts.onRetry) { try { opts.onRetry(n + 1); } catch (e) {} }
-      return sleepMs(1200 * n + Math.floor(Math.random() * 1200)).then(function() { return attempt(n + 1); });
+      const delay = isBusy
+        ? (400 + n * 450 + Math.floor(Math.random() * 1400))
+        : (700 * n + Math.floor(Math.random() * 1500));
+      return sleepMs(delay).then(function() { return attempt(n + 1); });
     }
     return fetch(APPS_SCRIPT_URL, init)
       .then(function(r) { clearTimeout(to); return r.json(); })
       .then(function(res) {
-        if (res && res.code === 'BUSY' && n < maxAttempts) return again();
+        if (res && res.code === 'BUSY' && n < maxAttempts) {
+          let nextP = curPayload;
+          if (res.retryPhotoReady && typeof opts.buildReusePayload === 'function') {
+            nextP = opts.buildReusePayload(curPayload, res);
+          }
+          return again(true, nextP);
+        }
+        if (res && res.code === 'PHOTO_RETRY_NEEDED' && n < maxAttempts && typeof opts.buildFullPayload === 'function') {
+          return again(true, opts.buildFullPayload());
+        }
         if (res && typeof res === 'object') res._retried = retried;
         return res;
       }, function(err) {
         clearTimeout(to);
-        if (n < maxAttempts) return again();
+        if (n < maxAttempts) return again(false);
         throw err;
       });
   }
@@ -2960,16 +2975,67 @@ function formatStampAddress(data) {
   return out;
 }
 
+const ADDR_CACHE_KEY = 'hris_addr_cache_v1';
+const ADDR_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const _addrInflight = {};
+function _addrGridKey(lat, lng) {
+  return Number(lat).toFixed(4) + ',' + Number(lng).toFixed(4); // grid ~11 meter
+}
+function _addrCacheRead(key) {
+  try {
+    const raw = localStorage.getItem(ADDR_CACHE_KEY);
+    if (!raw) return '';
+    const map = JSON.parse(raw);
+    const e = map && map[key];
+    if (e && e.a && (Date.now() - (e.t || 0)) < ADDR_CACHE_TTL_MS) return e.a;
+  } catch (err) {}
+  return '';
+}
+function _addrCacheWrite(key, addr) {
+  if (!addr) return;
+  try {
+    const raw = localStorage.getItem(ADDR_CACHE_KEY);
+    const map = raw ? JSON.parse(raw) : {};
+    map[key] = { a: addr, t: Date.now() };
+    const keys = Object.keys(map);
+    if (keys.length > 40) {
+      keys.sort(function(a, b) { return (map[a].t || 0) - (map[b].t || 0); });
+      for (let i = 0; i < keys.length - 40; i++) delete map[keys[i]];
+    }
+    localStorage.setItem(ADDR_CACHE_KEY, JSON.stringify(map));
+  } catch (err) {}
+}
+
 function fetchAddressForStamp(lat, lng) {
   const mySeq = ++addressSeq;
+  const gKey = _addrGridKey(lat, lng);
+  const hit = _addrCacheRead(gKey);
+  if (hit) {
+    userAddress = hit;
+    addressPromise = Promise.resolve();
+    renderStampPreview();
+    return addressPromise;
+  }
   userAddress = "";
-  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const to = setTimeout(function() { if (ctrl) ctrl.abort(); }, 6000);
-  addressPromise = fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&zoom=18&addressdetails=1&accept-language=id', ctrl ? { signal: ctrl.signal } : undefined)
-    .then(function(r) { return r.json(); })
-    .then(function(d) { if (mySeq === addressSeq) userAddress = formatStampAddress(d); })
-    .catch(function() { })
-    .then(function() { clearTimeout(to); if (mySeq === addressSeq) renderStampPreview(); });
+  if (!_addrInflight[gKey]) {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const to = setTimeout(function() { if (ctrl) ctrl.abort(); }, 4000);
+    _addrInflight[gKey] = fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&zoom=18&addressdetails=1&accept-language=id', ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) {
+        const addr = d ? formatStampAddress(d) : '';
+        if (addr) _addrCacheWrite(gKey, addr);
+        return addr;
+      })
+      .catch(function() { return ''; })
+      .then(function(addr) { clearTimeout(to); delete _addrInflight[gKey]; return addr; });
+  }
+  addressPromise = _addrInflight[gKey].then(function(addr) {
+    if (mySeq === addressSeq) {
+      if (addr) userAddress = addr;
+      renderStampPreview();
+    }
+  });
   return addressPromise;
 }
 
@@ -3087,7 +3153,7 @@ function openAbsenModal() {
   applyAbsenButtonState();
   startCamera();
   startStampPreview();
-  enableAbsenButtons();
+  enableAbsenButtons(true);
 
   const settingsReady = settingsLoaded || officeLocations.length > 0;
   const settingsP = settingsReady ? Promise.resolve() : loadAllSettingsHR(false).catch(e => console.warn(e));
@@ -3310,7 +3376,7 @@ function getLocationAndVerifyGeofence() {
           }
           applyAbsenButtonState();
           renderNightShiftNotice();
-          enableAbsenButtons();
+          enableAbsenButtons(false);
         } else {
           if (statusDiv) {
             statusDiv.className = "bg-red-50 p-2.5 rounded-xl text-[11px] text-red-600 font-bold text-center border border-red-200";
@@ -3323,7 +3389,7 @@ function getLocationAndVerifyGeofence() {
         if (statusDiv) statusDiv.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> GPS Terkunci' + accuracyWarning;
         applyAbsenButtonState();
         renderNightShiftNotice();
-        enableAbsenButtons();
+        enableAbsenButtons(false);
       }
     },
     err => {
@@ -3341,18 +3407,21 @@ function getLocationAndVerifyGeofence() {
   );
 }
 
-function enableAbsenButtons() {
+let _todayStatusFetchedAt = 0;
+function enableAbsenButtons(forceFetch) {
   const ep = absenEpoch;
   const cached = todayStatusCache || getCached('todayStatus');
   if (cached) {
     todayStatusDataLocal = cached;
     applyAbsenButtonState();
     renderNightShiftNotice();
+    if (!forceFetch && (Date.now() - _todayStatusFetchedAt) < 25000) return;
   }
   fetch(`${APPS_SCRIPT_URL}?action=getMyTodayStatus&nik=${encodeURIComponent(currentUser.nik)}`)
     .then(r => r.json()).then(res => {
       if (res.status !== 'success') return;
       if (ep !== absenEpoch || absenLock) return;
+      _todayStatusFetchedAt = Date.now();
       todayStatusCache = res.data;
       todayStatusDataLocal = res.data;
       setCached('todayStatus', res.data, undefined, SHORT_CACHE_TTL);
@@ -3370,7 +3439,7 @@ function submitAbsenMode(tipeAction) {
     return;
   }
   const capturedAt = new Date();
-  const maxWidth = 720;
+  const maxWidth = 600;
   const scale = maxWidth / video.videoWidth;
   canvas.width = maxWidth;
   canvas.height = Math.round(video.videoHeight * scale);
@@ -3384,23 +3453,31 @@ function submitAbsenMode(tipeAction) {
   if (tipeAction === 'Masuk') bm.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
   else bp.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
 
+  // Jangan menahan absen sampai 2,5 dtk bila Nominatim lambat / kena rate-limit Wi-Fi kantor
   const waitAddr = (addressPromise && !userAddress)
-    ? Promise.race([addressPromise, new Promise(function(r) { setTimeout(r, 2500); })])
+    ? Promise.race([addressPromise, new Promise(function(r) { setTimeout(r, 350); })])
     : Promise.resolve();
 
   waitAddr.then(() => {
     drawStamp(canvas, buildStampLines(capturedAt, tipeAction));
-    const photoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-    return postJsonWithRetry({
+    const photoBase64 = canvas.toDataURL('image/jpeg', 0.72);
+    const fullPayload = {
       action: "submitAbsen", nik: currentUser.nik, nama: currentUser.nama, tipeAction: tipeAction,
       lokasiNama: currentOfficeMatchedName, lokasiKoordinat: userLocation || "-", lokasiAkurasi: userAccuracy, alamat: userAddress || "", foto: photoBase64,
       pesanSukses: tipeAction === 'Masuk' ? "Presensi Masuk Berhasil!" : "Presensi Pulang Berhasil!",
       reqId: newReqId()
-    }, {
-      timeoutMs: 60000,
+    };
+    return postJsonWithRetry(fullPayload, {
+      maxAttempts: 5,
+      timeoutMs: 45000,
+      buildReusePayload: function(p) {
+        // Hemat bandwidth & hindari re-upload Drive saat retry BUSY
+        return Object.assign({}, p, { foto: "", reuseUploadedPhoto: true });
+      },
+      buildFullPayload: function() { return fullPayload; },
       onRetry: function(n) {
         const el = tipeAction === 'Masuk' ? bm : bp;
-        el.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim ulang (' + n + ')...';
+        el.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengantri (' + n + ')...';
       }
     });
   }).then(res => {
@@ -3416,6 +3493,7 @@ function submitAbsenMode(tipeAction) {
         todayStatusDataLocal.hasPulang = true;
         todayStatusDataLocal.jamPulang = res.jam || new Date().toLocaleTimeString('id-ID');
       }
+      _todayStatusFetchedAt = Date.now();
       todayStatusCache = todayStatusDataLocal;
       setCached('todayStatus', todayStatusCache, undefined, SHORT_CACHE_TTL);
 
@@ -3431,9 +3509,32 @@ function submitAbsenMode(tipeAction) {
       showToast(res.message, 'success');
       setTimeout(() => {
         closeAbsenModal();
-        invalidateCache('myAttendance', 'filteredSummary', 'rekapAbsen', 'rekapAbsenHR', 'todayStatus');
-        if (currentUser.isHr) loadFilteredSummary(true);
-        loadMyAttendance(true);
+        invalidateCache('filteredSummary', 'rekapAbsen', 'rekapAbsenHR', 'todayStatus');
+        // Update angka kehadiran secara instan di layar tanpa membanjiri server saat 40 orang absen serentak
+        if (tipeAction === 'Masuk' && !res.duplicate) {
+          const monthEl = document.getElementById('filter-my-month');
+          const curMonth = monthEl ? monthEl.value : '';
+          const myAtt = curMonth ? getCached('myAttendance', curMonth) : null;
+          if (myAtt) {
+            const nextAtt = Object.assign({}, myAtt);
+            if ((Number(res.menitTerlambat) || 0) > 0) nextAtt.terlambat = (Number(nextAtt.terlambat) || 0) + 1;
+            else nextAtt.hadir = (Number(nextAtt.hadir) || 0) + 1;
+            setCached('myAttendance', nextAtt, curMonth, DEFAULT_CACHE_TTL);
+            renderMyAttendance(nextAtt);
+          }
+          // Sinkronisasi latar belakang dengan jeda acak 4–11 detik agar tidak merebut slot server
+          const jitterMs = 4000 + Math.floor(Math.random() * 7000);
+          setTimeout(() => {
+            invalidateCache('myAttendance');
+            if (document.visibilityState !== 'hidden') loadMyAttendance(true);
+          }, jitterMs);
+        }
+        if (currentUser.isHr) {
+          const hrJitterMs = 2500 + Math.floor(Math.random() * 3500);
+          setTimeout(() => {
+            if (document.visibilityState !== 'hidden') loadFilteredSummary(true);
+          }, hrJitterMs);
+        }
         // ✅ FIX: gunakan state lokal — TIDAK refetch getMyTodayStatus
         if (todayStatusDataLocal && !(tipeAction === 'Pulang' && todayStatusDataLocal.isFromYesterday)) {
           setCached('todayStatus', todayStatusDataLocal, undefined, SHORT_CACHE_TTL);
@@ -3442,7 +3543,7 @@ function submitAbsenMode(tipeAction) {
           todayStatusCache = null; todayStatusDataLocal = null;
           refreshIzinKeluarButtonState(true);
         }
-      }, 500);
+      }, 400);
 
     } else {
       showToast(res.message, 'error');

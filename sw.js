@@ -3,8 +3,8 @@
    - Halaman (navigasi): network-first dengan batas waktu 3 dtk lalu fallback cache -> versi baru selalu terambil, tetap terbuka saat sinyal buruk.
    - Aset CDN/statis: stale-while-revalidate, update cache dijamin selesai lewat waitUntil.
    Ubah VER setiap deploy besar agar cache lama dibuang. */
-const VER = 'hris-pro-v2';
-const API_HOSTS = ['script.google.com', 'script.googleusercontent.com', 'googleusercontent.com'];
+const VER = 'hris-pro-v3';
+const API_HOSTS = ['script.google.com', 'script.googleusercontent.com', 'googleusercontent.com', 'nominatim.openstreetmap.org'];
 const NAV_TIMEOUT_MS = 3000;
 const SHELL = ['./'];
 
