@@ -609,11 +609,12 @@ body.nav-solo #bottom-nav{justify-content:center;}
   #hr-panel-page [id^="hr-sec-"] button.bg-primary:hover::after,#hr-panel-page [id^="hr-sec-"] button.bg-emerald-600:hover::after{transform:translateX(230%);transition:transform .7s var(--ease)}
 }
 
-/* 5) Tombol rentang cepat (Hari Ini / Minggu / Bulan Ini / Tahun Ini) */
+/* 5) Tombol rentang cepat (Hari Ini / Minggu / Bulan Ini / Bulan Lalu / Tahun Ini) */
 #hr-panel-page button[onclick^="setRkhRange"]{
-  background:var(--brand-bg);color:#31516f;border:1px solid transparent;border-radius:.85rem;padding:.6rem .4rem;font-size:.75rem;font-weight:800;
+  background:var(--brand-bg);color:#31516f;border:1px solid transparent;border-radius:.75rem;padding:.48rem .72rem;font-size:.72rem;font-weight:800;white-space:nowrap;
   transition:background-color .2s,color .2s,transform .2s var(--ease),box-shadow .2s}
 #hr-panel-page button[onclick^="setRkhRange"]:active{transform:scale(.95)}
+#hr-panel-page button[onclick^="setRkhRange"].rkh-q-active{background:linear-gradient(135deg,var(--brand-l),var(--brand-d));color:#fff;box-shadow:0 8px 16px -10px rgba(var(--pdc),.9)}
 @media (hover:hover){#hr-panel-page button[onclick^="setRkhRange"]:hover{background:var(--brand);color:#fff;transform:translateY(-1px);box-shadow:0 10px 18px -10px rgba(var(--pdc),.8)}}
 
 /* 6) Hasil rekap: kartu bersih, statistik rapi, keadaan kosong beranimasi */
@@ -672,24 +673,14 @@ body.nav-solo #bottom-nav{justify-content:center;}
   #hrtab-offboarding::before{content:"\f2f5"}
   #hrtab-analytics::before{content:"\f201"}
 
-  /* FILTER REKAP: tata letak grid 12 kolom, rapi & seimbang */
-  #hr-sec-rekap-absen>div:first-child{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;align-items:end;padding:1.35rem 1.5rem 1.5rem}
-  #hr-sec-rekap-absen>div:first-child>*{margin:0!important}
-  #hr-sec-rekap-absen>div:first-child>h2{grid-column:span 5;order:1;align-self:center}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(4){grid-column:6/-1;order:2;justify-self:end;width:100%;max-width:27rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;align-self:center}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(2),#hr-sec-rekap-absen>div:first-child>div:nth-child(3){display:contents}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(2)>div{grid-column:span 6;order:3}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(3)>div{grid-column:span 6;order:4}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(5){grid-column:span 7;order:5}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(6){grid-column:span 5;order:6;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(6)>button{font-size:.8rem}
-  #rkh-result-container>div>div.space-y-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.85rem}
-  #rkh-result-container>div>div.space-y-2>*{margin:0!important}
-  #rkh-result-container>div.space-y-2,#rkh-result-container>div{padding:1.25rem 1.4rem}
-  #rkh-result-container>div.mt-4{margin-top:1.25rem}
+  /* FILTER REKAP: layout semantik responsif bebas nth-child */
+  #hr-sec-rekap-absen .rkh-filter-card{padding:1.35rem 1.5rem 1.4rem}
+  #rkh-result-container .rkh-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.85rem}
+  #rkh-result-container .rkh-detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:.85rem}
+  #rkh-result-container>div.rkh-panel{padding:1.25rem 1.4rem}
 }
 @media (min-width:1280px){
-  #hr-sec-rekap-absen>div:first-child>div:nth-child(2)>div,#hr-sec-rekap-absen>div:first-child>div:nth-child(3)>div{grid-column:span 3}
+  #hr-sec-rekap-absen .rkh-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:1024px) and (max-height:820px){
   #hr-panel-page>.sticky>.relative{padding:.8rem .7rem .7rem}
@@ -711,15 +702,72 @@ body.nav-solo #bottom-nav{justify-content:center;}
   #hrtab-container>button.bg-primary{background-image:linear-gradient(135deg,var(--brand-l),var(--brand-d));border-color:transparent;box-shadow:0 8px 16px -8px rgba(var(--pdc),.85)}
   #hr-panel-page>.p-4{padding-left:.9rem;padding-right:.9rem}
   #hr-panel-page [id^="hr-sec-"] .bg-white.rounded-2xl{border-color:var(--line);box-shadow:var(--sh)}
-  #hr-sec-rekap-absen .grid.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  #hr-sec-rekap-absen .grid{gap:.6rem}
-  #hr-sec-rekap-absen .grid.sm\:grid-cols-4{gap:.4rem}
-  #hr-sec-rekap-absen .grid.mt-2{margin-top:.25rem}
-  #hr-sec-rekap-absen .grid.mt-2>button{font-size:.78rem}
+  #hr-sec-rekap-absen .rkh-filter-card{padding:1rem}
+  #hr-sec-rekap-absen .rkh-quick{overflow-x:auto;padding-bottom:.15rem}
+  #hr-panel-page button[onclick^="setRkhRange"]{font-size:.7rem;padding:.42rem .6rem}
 }
-@media (max-width:420px){
-  #hr-sec-rekap-absen .grid.mt-2>button{padding-left:.4rem;padding-right:.4rem}
-}
+/* Styles tambahan Filter Rekap Lengkap (Desktop & Mobile + Dark Mode) */
+#hr-sec-rekap-absen .rkh-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem}
+#hr-sec-rekap-absen .rkh-title-wrap{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
+#hr-sec-rekap-absen .rkh-active-badge{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:9999px;font-size:.66rem;font-weight:800;background:var(--brand-bg);color:var(--brand);border:1px solid var(--brand-bd)}
+#hr-sec-rekap-absen .rkh-quick{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;scrollbar-width:none}
+#hr-sec-rekap-absen .rkh-quick::-webkit-scrollbar{display:none}
+#hr-sec-rekap-absen .rkh-divider{height:1px;background:var(--line,#e2e8f0);margin:.15rem 0}
+#hr-sec-rekap-absen .rkh-group-title{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#64748b;display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem}
+#hr-sec-rekap-absen .rkh-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem .75rem}
+@media (max-width:1023px){#hr-sec-rekap-absen .rkh-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){#hr-sec-rekap-absen .rkh-grid-4{grid-template-columns:1fr}}
+#hr-sec-rekap-absen .rkh-search-wrap{position:relative}
+#hr-sec-rekap-absen .rkh-search-wrap>i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.75rem;pointer-events:none}
+#hr-sec-rekap-absen .rkh-search-wrap>input{padding-left:2.2rem!important}
+#hr-sec-rekap-absen .rkh-hint{font-size:.64rem;color:#64748b;margin-top:.22rem;line-height:1.25}
+#hr-sec-rekap-absen .rkh-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+#hr-sec-rekap-absen .rkh-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .6rem;border-radius:9999px;font-size:.68rem;font-weight:700;background:#e6f3fb;color:#005a96;border:1px solid #b5dbf3}
+#hr-sec-rekap-absen .rkh-chip button{display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:9999px;background:rgba(0,90,150,.14);color:#005a96;font-size:.6rem;line-height:1}
+#hr-sec-rekap-absen .rkh-chip button:hover{background:#005a96;color:#fff}
+#hr-sec-rekap-absen .rkh-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:stretch}
+@media (min-width:768px){#hr-sec-rekap-absen .rkh-actions{grid-template-columns:auto 1fr 1fr;max-width:34rem;margin-left:auto}}
+#hr-sec-rekap-absen .rkh-btn-reset{min-height:2.7rem;padding:0 1rem;border-radius:.9rem;font-size:.78rem;font-weight:800;border:1px solid var(--line,#cbd5e1);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;transition:background-color .2s,color .2s,border-color .2s}
+#hr-sec-rekap-absen .rkh-btn-reset:hover{background:#f1f5f9;color:#0f172a;border-color:#94a3b8}
+@media (max-width:767px){#hr-sec-rekap-absen .rkh-actions .rkh-btn-reset{grid-column:1/-1}}
+#rkh-result-container .rkh-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:900px){#rkh-result-container .rkh-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#rkh-result-container .rkh-kpi{background:#f8fafc;border:1px solid var(--line,#e2e8f0);border-radius:.95rem;padding:.7rem .85rem;min-width:0}
+#rkh-result-container .rkh-kpi-lbl{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+#rkh-result-container .rkh-kpi-val{font-size:1.25rem;font-weight:900;line-height:1.2;margin-top:.15rem;font-variant-numeric:tabular-nums;color:#0f172a}
+#rkh-result-container .rkh-kpi-sub{font-size:.66rem;font-weight:600;color:#64748b;margin-top:.1rem}
+#rkh-result-container .rkh-branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}
+#rkh-result-container .rkh-branch-card{background:#f8fafc;border:1px solid var(--line,#e2e8f0);border-radius:1rem;padding:.85rem .95rem;text-align:left;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;cursor:pointer;width:100%}
+#rkh-result-container .rkh-branch-card:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:var(--sh)}
+#rkh-result-container .rkh-branch-card.active{border-color:var(--brand);background:#eff7fd;box-shadow:0 0 0 2px rgba(var(--pc),.18)}
+#rkh-result-container .rkh-sum-card{cursor:pointer;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+#rkh-result-container .rkh-sum-card:hover{transform:translateY(-2px);border-color:var(--brand-bd,#7fc1ea);box-shadow:var(--sh-hi)}
+#rkh-result-container .rkh-bar-track{height:.34rem;border-radius:9999px;background:#e2e8f0;overflow:hidden;margin-top:.35rem}
+#rkh-result-container .rkh-bar-fill{height:100%;border-radius:9999px}
+#rkh-result-container .rkh-summary-grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+#rkh-result-container .rkh-detail-grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+#rkh-result-container .rkh-tag{display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .42rem;border-radius:.45rem;font-size:.6rem;font-weight:700;background:#eef2f7;color:#475569;max-width:100%}
+#rkh-result-container .rkh-tag-cab{background:#e6f3fb;color:#005a96}
+#rkh-result-container .rkh-tag-warn{background:#fef3c7;color:#b45309}
+#rkh-result-container .rkh-tag-bad{background:#fee2e2;color:#b91c1c}
+#rkh-result-container .rkh-tag-ok{background:#d1fae5;color:#047857}
+#rkh-result-container .rkh-more-btn{width:100%;margin-top:.75rem;padding:.65rem 1rem;border-radius:.85rem;font-size:.76rem;font-weight:800;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;transition:background-color .2s}
+#rkh-result-container .rkh-more-btn:hover{background:#e2e8f0}
+html.dark #hr-sec-rekap-absen .rkh-btn-reset{background:var(--surface2);border-color:var(--line);color:#cbd5e1}
+html.dark #hr-sec-rekap-absen .rkh-btn-reset:hover{background:#1b2a45;color:#fff}
+html.dark #hr-sec-rekap-absen .rkh-chip{background:rgba(var(--pc),.2);border-color:rgba(var(--pc),.4);color:var(--brand-t)}
+html.dark #hr-sec-rekap-absen .rkh-chip button{background:rgba(255,255,255,.14);color:#fff}
+html.dark #hr-sec-rekap-absen .rkh-active-badge{background:rgba(var(--pc),.2);border-color:rgba(var(--pc),.45);color:var(--brand-t)}
+html.dark #rkh-result-container .rkh-kpi,html.dark #rkh-result-container .rkh-branch-card{background:var(--surface2);border-color:var(--line)}
+html.dark #rkh-result-container .rkh-branch-card.active{background:rgba(var(--pc),.18);border-color:var(--brand)}
+html.dark #rkh-result-container .rkh-kpi-val{color:var(--tx)}
+html.dark #rkh-result-container .rkh-bar-track{background:#25344f}
+html.dark #rkh-result-container .rkh-tag{background:#1e293b;color:#cbd5e1}
+html.dark #rkh-result-container .rkh-tag-cab{background:rgba(var(--pc),.22);color:var(--brand-t)}
+html.dark #rkh-result-container .rkh-tag-warn{background:rgba(245,158,11,.18);color:#fcd34d}
+html.dark #rkh-result-container .rkh-tag-bad{background:rgba(239,68,68,.18);color:#fca5a5}
+html.dark #rkh-result-container .rkh-tag-ok{background:rgba(16,185,129,.18);color:#6ee7b7}
+html.dark #rkh-result-container .rkh-more-btn{background:var(--surface2);border-color:var(--line);color:#cbd5e1}
 </style>
 <style id="ui2">
 /* =====================================================================
@@ -1405,32 +1453,162 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <div id="hr-sec-rekap-absen" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-        <h2 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-clipboard-list text-primary"></i> Filter Rekap Absensi</h2>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="min-w-0"><label class="text-[10px] font-bold text-slate-500 block mb-1">DARI TANGGAL</label><input type="date" id="rkh-start" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold"></div>
-          <div class="min-w-0"><label class="text-[10px] font-bold text-slate-500 block mb-1">SAMPAI TANGGAL</label><input type="date" id="rkh-end" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold"></div>
+      <div class="rkh-filter-card bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+        <div class="rkh-head">
+          <div class="rkh-title-wrap">
+            <h2 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-clipboard-list text-primary"></i> Filter Rekap Absensi</h2>
+            <span id="rkh-active-count" class="rkh-active-badge hidden">0 filter aktif</span>
+          </div>
+          <div class="rkh-quick" role="group" aria-label="Pilih rentang cepat">
+            <button type="button" data-rkh-q="today" onclick="setRkhRange('today')">Hari Ini</button>
+            <button type="button" data-rkh-q="week" onclick="setRkhRange('week')">Minggu Ini</button>
+            <button type="button" data-rkh-q="month" onclick="setRkhRange('month')">Bulan Ini</button>
+            <button type="button" data-rkh-q="prev_month" onclick="setRkhRange('prev_month')">Bulan Lalu</button>
+            <button type="button" data-rkh-q="year" onclick="setRkhRange('year')">Tahun Ini</button>
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="min-w-0"><label class="text-[10px] font-bold text-slate-500 block mb-1">PILIH BULAN</label><input type="month" id="rkh-month" onchange="applyRkhMonth()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold"></div>
-          <div class="min-w-0"><label class="text-[10px] font-bold text-slate-500 block mb-1">PILIH TAHUN</label><select id="rkh-year" onchange="applyRkhYear()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold"><option value="">-- Pilih --</option></select></div>
+
+        <div>
+          <p class="rkh-group-title"><i class="fa-regular fa-calendar"></i> Periode Tanggal</p>
+          <div class="rkh-grid-4">
+            <div class="min-w-0">
+              <label for="rkh-start" class="text-[10px] font-bold text-slate-500 block mb-1">DARI TANGGAL</label>
+              <input type="date" id="rkh-start" onchange="onRkhDateInputChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-end" class="text-[10px] font-bold text-slate-500 block mb-1">SAMPAI TANGGAL</label>
+              <input type="date" id="rkh-end" onchange="onRkhDateInputChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-month" class="text-[10px] font-bold text-slate-500 block mb-1">PILIH BULAN</label>
+              <input type="month" id="rkh-month" onchange="applyRkhMonth()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-year" class="text-[10px] font-bold text-slate-500 block mb-1">PILIH TAHUN</label>
+              <select id="rkh-year" onchange="applyRkhYear()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold"><option value="">-- Pilih Tahun --</option></select>
+            </div>
+          </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1">
-          <button type="button" onclick="setRkhRange('today')" class="py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-lg">Hari Ini</button>
-          <button type="button" onclick="setRkhRange('week')" class="py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-lg">Minggu</button>
-          <button type="button" onclick="setRkhRange('month')" class="py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-lg">Bulan Ini</button>
-          <button type="button" onclick="setRkhRange('year')" class="py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-lg">Tahun Ini</button>
+
+        <div class="rkh-divider"></div>
+
+        <div>
+          <p class="rkh-group-title"><i class="fa-solid fa-sitemap"></i> Cabang, Jabatan &amp; Karyawan</p>
+          <div class="rkh-grid-4">
+            <div class="min-w-0">
+              <label for="rkh-cabang" class="text-[10px] font-bold text-slate-500 block mb-1">CABANG</label>
+              <select id="rkh-cabang" onchange="onRkhCabangChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Cabang</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-cabang-mode" class="text-[10px] font-bold text-slate-500 block mb-1">BASIS FILTER CABANG</label>
+              <select id="rkh-cabang-mode" onchange="applyRkhClientFilters()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="user">Cabang Terdaftar (Profil)</option>
+                <option value="absen">Cabang Lokasi Absen</option>
+                <option value="either">Keduanya (Terdaftar / Lokasi)</option>
+              </select>
+              <p id="rkh-cabang-mode-hint" class="rkh-hint hidden">Menyaring berdasarkan cabang saat ini</p>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-role" class="text-[10px] font-bold text-slate-500 block mb-1">JABATAN / ROLE</label>
+              <select id="rkh-role" onchange="onRkhOrgFilterChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Jabatan</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-shift" class="text-[10px] font-bold text-slate-500 block mb-1">SHIFT DEFAULT</label>
+              <select id="rkh-shift" onchange="onRkhOrgFilterChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Shift</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-nik" class="text-[10px] font-bold text-slate-500 block mb-1">PILIH KARYAWAN</label>
+              <select id="rkh-nik" onchange="applyRkhClientFilters()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Karyawan</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-emp-status" class="text-[10px] font-bold text-slate-500 block mb-1">STATUS AKUN</label>
+              <select id="rkh-emp-status" onchange="onRkhOrgFilterChange()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Status</option>
+                <option value="AKTIF">Aktif Saja</option>
+                <option value="NONAKTIF">Nonaktif / Resign</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-status-absen" class="text-[10px] font-bold text-slate-500 block mb-1">STATUS KEHADIRAN</label>
+              <select id="rkh-status-absen" onchange="applyRkhClientFilters()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="">Semua Record</option>
+                <option value="TEPAT_WAKTU">Tepat Waktu</option>
+                <option value="TERLAMBAT">Terlambat</option>
+                <option value="PULANG_AWAL">Pulang Awal</option>
+                <option value="LEMBUR">Ada Lembur (&gt; 0m)</option>
+                <option value="BELUM_PULANG">Belum Absen Pulang</option>
+                <option value="IZIN_KELUAR">Ada Izin Keluar</option>
+                <option value="LENGKAP">Lengkap (Masuk &amp; Pulang)</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-search" class="text-[10px] font-bold text-slate-500 block mb-1">CARI CEPAT</label>
+              <div class="rkh-search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="rkh-search" oninput="applyRkhClientFilters()" placeholder="Nama, NIK, cabang, lokasi..." class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+              </div>
+            </div>
+          </div>
         </div>
-        <div><label class="text-[10px] font-bold text-slate-500 block mb-1">PILIH KARYAWAN</label>
-          <select id="rkh-nik" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
-            <option value="">Semua Karyawan</option>
-          </select></div>
-        <div class="grid grid-cols-2 gap-2 mt-2">
-          <button onclick="loadHrRekapAbsensi(true)" class="w-full py-2.5 bg-primary text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5"><i class="fa-solid fa-magnifying-glass"></i> Tampilkan Rekap</button>
-          <button onclick="downloadRekapAbsensiHRCSV()" id="btn-download-rekap-hr" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-download"></i> Download CSV</button>
+
+        <div class="rkh-divider"></div>
+
+        <div>
+          <p class="rkh-group-title"><i class="fa-solid fa-sliders"></i> Ambang, Urutan &amp; Mode Tampilan</p>
+          <div class="rkh-grid-4">
+            <div class="min-w-0">
+              <label for="rkh-min-telat" class="text-[10px] font-bold text-slate-500 block mb-1">MIN. TELAT (MENIT)</label>
+              <input type="number" id="rkh-min-telat" min="0" step="1" inputmode="numeric" oninput="applyRkhClientFilters()" placeholder="0 (semua)" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-min-lembur" class="text-[10px] font-bold text-slate-500 block mb-1">MIN. LEMBUR (MENIT)</label>
+              <input type="number" id="rkh-min-lembur" min="0" step="1" inputmode="numeric" oninput="applyRkhClientFilters()" placeholder="0 (semua)" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-sort" class="text-[10px] font-bold text-slate-500 block mb-1">URUTKAN RINGKASAN</label>
+              <select id="rkh-sort" onchange="applyRkhClientFilters()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="nama_asc">Nama (A – Z)</option>
+                <option value="nama_desc">Nama (Z – A)</option>
+                <option value="cabang_asc">Cabang (A – Z)</option>
+                <option value="hadir_desc">Hadir Terbanyak</option>
+                <option value="telat_hari_desc">Hari Terlambat Terbanyak</option>
+                <option value="telat_menit_desc">Menit Telat Tertinggi</option>
+                <option value="lembur_desc">Lembur Terbanyak</option>
+                <option value="jamkerja_desc">Jam Kerja Tertinggi</option>
+                <option value="ontime_asc">On-Time Terendah</option>
+                <option value="ontime_desc">On-Time Tertinggi</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="rkh-view" class="text-[10px] font-bold text-slate-500 block mb-1">TAMPILAN HASIL</label>
+              <select id="rkh-view" onchange="applyRkhClientFilters()" class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-bold">
+                <option value="all">Ringkasan + Detail</option>
+                <option value="branch">Rekap per Cabang + Ringkasan</option>
+                <option value="branch_only">Rekap per Cabang Saja</option>
+                <option value="summary">Ringkasan Karyawan Saja</option>
+                <option value="detail">Detail Harian Saja</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="rkh-active-chips" class="rkh-chips hidden"></div>
+
+        <div class="rkh-actions pt-1">
+          <button type="button" onclick="resetRkhFilters()" class="rkh-btn-reset"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>
+          <button type="button" onclick="loadHrRekapAbsensi(true)" class="w-full py-2.5 bg-primary text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5"><i class="fa-solid fa-magnifying-glass"></i> Tampilkan Rekap</button>
+          <button type="button" onclick="downloadRekapAbsensiHRCSV()" id="btn-download-rekap-hr" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-download"></i> Download CSV</button>
         </div>
       </div>
-      <div id="rkh-result-container">
+      <div id="rkh-result-container" class="space-y-4">
         <div class="text-center opacity-50 py-10 bg-white rounded-2xl shadow-sm border border-slate-100">
           <i class="fa-solid fa-clipboard-list text-5xl text-blue-200 mb-2"></i>
           <p class="text-xs text-slate-500">Pilih filter lalu klik Tampilkan Rekap</p>
@@ -1954,7 +2132,7 @@ document.addEventListener('DOMContentLoaded',function(){
 // ============================================================
 // KONFIGURASI = TEMPEL DISINI
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1BlMxCX7VaVN_zUTr8ZfNnt7jf6imMK78HpqWyJlrLBTPI_TYGUxQJTgYu9rOGwhxoA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWslz070B2Ef5R5nhBjucxVfAjuZyG0dB_ijpRP3HtR03f9lZGZifJ76ajufFDM2pwpA/exec";
 const SETTINGS_CACHE_KEY = 'hris_settings_cache_v2';
 const SETTINGS_CACHE_TTL_MS = 5 * 60 * 1000;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
@@ -2138,8 +2316,15 @@ let inactivityCheckInterval = null;
 
 let lastHrRekapData = [];
 let lastHrRekapSummary = [];
+let lastHrRekapBranchSummary = [];
+let lastHrRekapRawData = [];
+let lastHrRekapRawStart = "";
+let lastHrRekapRawEnd = "";
 let lastHrRekapStart = "";
 let lastHrRekapEnd = "";
+let lastHrRekapFilterMeta = null;
+let lastHrRekapDetailLimit = 40;
+const RKH_DETAIL_PAGE_SIZE = 40;
 
 let currentKaryawanPage = 1;
 const KARYAWAN_PER_PAGE = 10;
@@ -2455,8 +2640,14 @@ function handleLogout(skipServer) {
   lastGeoCheck = { time: 0, lat: 0, lng: 0 };
   lastHrRekapData = [];
   lastHrRekapSummary = [];
+  lastHrRekapBranchSummary = [];
+  lastHrRekapRawData = [];
+  lastHrRekapRawStart = "";
+  lastHrRekapRawEnd = "";
   lastHrRekapStart = "";
   lastHrRekapEnd = "";
+  lastHrRekapFilterMeta = null;
+  lastHrRekapDetailLimit = 40;
 
   try { stopCamera(); } catch(e) {}
   try {
@@ -4390,6 +4581,7 @@ function loadAllSettingsHR(forceRefresh) {
     }
     settingsLoaded = true;
     setCached('settingsData', data, undefined, LONG_CACHE_TTL);
+    if (typeof populateRkhDropdowns === 'function') populateRkhDropdowns();
   }
   if (!forceRefresh) {
     const memCached = getCached('settingsData');
@@ -4769,12 +4961,7 @@ function renderKaryawanList(data) {
   }
   const badge = document.getElementById('karyawan-total-badge');
   if(badge) badge.classList.remove('hidden');
-  const rkhNikSel = document.getElementById('rkh-nik');
-  if (rkhNikSel) {
-    let opts = '<option value="">Semua Karyawan</option>';
-    data.forEach(k => { opts += `<option value="${escapeHtml(k.nik)}">${escapeHtml(k.nama)} (${escapeHtml(k.nik)})</option>`; });
-    rkhNikSel.innerHTML = opts;
-  }
+  if (typeof populateRkhDropdowns === 'function') populateRkhDropdowns();
   filterKaryawanList();
 }
 
@@ -5189,93 +5376,839 @@ function downloadLaporanAbsensi() {
 }
 
 // ============================================================
-// HR: REKAP ABSENSI KARYAWAN
+// HR: REKAP ABSENSI KARYAWAN (FILTER LENGKAP & BEBAS BUG)
 // ============================================================
+const RKH_EMPTY_VAL = '__EMPTY__';
+
+function parseJamKerjaMins_(str) {
+  const s = String(str || '');
+  const mH = s.match(/(\d+)\s*Jam/i);
+  const mM = s.match(/(\d+)\s*Menit/i);
+  if (!mH && !mM) return 0;
+  return (mH ? parseInt(mH[1], 10) : 0) * 60 + (mM ? parseInt(mM[1], 10) : 0);
+}
+
+function formatJamMins_(mins) {
+  const m = Math.max(0, Math.round(Number(mins) || 0));
+  return Math.floor(m / 60) + ' Jam ' + (m % 60) + ' Menit';
+}
+
+function buildRkhUserIndex_() {
+  const map = {};
+  (globalKaryawanList || []).forEach(k => {
+    const nik = String(k.nik || '').trim();
+    if (!nik) return;
+    const rawSt = String(k.status || 'AKTIF').trim().toUpperCase();
+    map[nik] = {
+      nik: nik,
+      nama: String(k.nama || '').trim(),
+      cabang: String(k.cabang || '').trim(),
+      role: String(k.role || 'Karyawan').trim(),
+      shift: String(k.shiftDefault || (k.shift && k.shift !== '-' ? k.shift : '') || '').trim(),
+      status: rawSt === 'AKTIF' || !rawSt ? 'AKTIF' : 'NONAKTIF'
+    };
+  });
+  return map;
+}
+
+function normalizeRkhRow_(row, userIdx) {
+  const nik = String(row.nik || '').trim();
+  const u = userIdx[nik] || null;
+  const rawCabUser = (row.cabangUser !== undefined && row.cabangUser !== null && row.cabangUser !== '-') ? String(row.cabangUser).trim() : (u ? u.cabang : '');
+  const rawCabAbsen = (row.cabangAbsen && String(row.cabangAbsen).trim() !== '-') ? String(row.cabangAbsen).trim() : '';
+  const jamKeluar = (row.jamKeluar && String(row.jamKeluar).trim() !== '') ? String(row.jamKeluar).trim() : '-';
+  const belumPulang = typeof row.belumPulang === 'boolean' ? row.belumPulang : (jamKeluar === '-');
+  const tipeMasuk = String(row.tipeMasuk || '-');
+  const isLate = tipeMasuk.toLowerCase().indexOf('terlambat') !== -1;
+  const menitTerlambat = Math.max(0, parseInt(row.menitTerlambat, 10) || 0);
+  const menitPulangAwal = Math.max(0, parseInt(row.menitPulangAwal, 10) || 0);
+  const menitLembur = Math.max(0, parseInt(row.menitLembur, 10) || 0);
+  const durasiKeluarMenit = Math.max(0, parseInt(row.durasiKeluarMenit, 10) || 0);
+  const detailIK = Array.isArray(row.detailIzinKeluar) ? row.detailIzinKeluar : [];
+  const adaIzinKeluar = typeof row.adaIzinKeluar === 'boolean' ? row.adaIzinKeluar : (detailIK.length > 0 || durasiKeluarMenit > 0);
+  const jamKerjaMins = (typeof row.jamKerjaMins === 'number' && !isNaN(row.jamKerjaMins)) ? row.jamKerjaMins : parseJamKerjaMins_(row.jamKerjaEfektif);
+  const rawShift = (row.shift && String(row.shift).trim() !== '-') ? String(row.shift).trim() : (u ? u.shift : '');
+  const rawRole = (row.role && String(row.role).trim() !== '-') ? String(row.role).trim() : (u ? u.role : 'Karyawan');
+  const rawStatus = row.statusKaryawan ? String(row.statusKaryawan).trim().toUpperCase() : (u ? u.status : 'AKTIF');
+  return Object.assign({}, row, {
+    nik: nik,
+    nama: String(row.nama || (u ? u.nama : '') || '-').trim(),
+    jamKeluar: jamKeluar,
+    tipeMasuk: tipeMasuk,
+    isLate: isLate,
+    belumPulang: belumPulang,
+    adaIzinKeluar: adaIzinKeluar,
+    menitTerlambat: menitTerlambat,
+    menitPulangAwal: menitPulangAwal,
+    menitLembur: menitLembur,
+    durasiKeluarMenit: durasiKeluarMenit,
+    detailIzinKeluar: detailIK,
+    jamKerjaMins: jamKerjaMins,
+    cabangUser: rawCabUser,
+    cabangAbsen: rawCabAbsen,
+    role: rawRole,
+    shift: rawShift,
+    statusKaryawan: rawStatus === 'AKTIF' ? 'AKTIF' : 'NONAKTIF'
+  });
+}
+
+function getRkhFilterState_() {
+  const val = (id) => {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  };
+  return {
+    start: val('rkh-start'),
+    end: val('rkh-end'),
+    cabang: val('rkh-cabang'),
+    cabangMode: val('rkh-cabang-mode') || 'user',
+    role: val('rkh-role'),
+    shift: val('rkh-shift'),
+    nik: val('rkh-nik'),
+    empStatus: val('rkh-emp-status'),
+    statusAbsen: val('rkh-status-absen'),
+    search: val('rkh-search'),
+    minTelat: Math.max(0, parseInt(val('rkh-min-telat'), 10) || 0),
+    minLembur: Math.max(0, parseInt(val('rkh-min-lembur'), 10) || 0),
+    sort: val('rkh-sort') || 'nama_asc',
+    view: val('rkh-view') || 'all'
+  };
+}
+
+function populateRkhDropdowns() {
+  const cabangSel = document.getElementById('rkh-cabang');
+  const roleSel = document.getElementById('rkh-role');
+  const shiftSel = document.getElementById('rkh-shift');
+  const nikSel = document.getElementById('rkh-nik');
+  if (!cabangSel && !roleSel && !shiftSel && !nikSel) return;
+
+  const empList = Array.isArray(globalKaryawanList) ? globalKaryawanList : [];
+  const rawList = Array.isArray(lastHrRekapRawData) ? lastHrRekapRawData : [];
+
+  // Kumpulkan Cabang dari master Cabang + profil Karyawan + cabangAbsen di data
+  const cabangCounts = {};
+  const cabangNames = {}; // lower -> display
+  const addCabang = (raw, countEmp) => {
+    const s = String(raw || '').trim();
+    if (!s || s === '-') return;
+    const key = s.toLowerCase();
+    if (!cabangNames[key]) cabangNames[key] = s;
+    if (countEmp) cabangCounts[key] = (cabangCounts[key] || 0) + 1;
+  };
+  let emptyCabEmp = 0;
+  let emptyCabRow = 0;
+  (officeLocations || []).forEach(b => addCabang(b.nama, false));
+  empList.forEach(k => {
+    const c = String(k.cabang || '').trim();
+    if (!c) emptyCabEmp++; else addCabang(c, true);
+  });
+  rawList.forEach(r => {
+    const cu = String(r.cabangUser || '').trim();
+    const ca = String(r.cabangAbsen || '').trim();
+    if (cu && cu !== '-') addCabang(cu, false); else emptyCabRow++;
+    if (ca && ca !== '-') addCabang(ca, false);
+  });
+
+  if (cabangSel) {
+    const prev = cabangSel.value;
+    const keys = Object.keys(cabangNames).sort((a, b) => cabangNames[a].localeCompare(cabangNames[b]));
+    let html = '<option value="">Semua Cabang</option>';
+    keys.forEach(k => {
+      const lbl = cabangNames[k];
+      const cnt = cabangCounts[k];
+      html += `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}${cnt ? ' (' + cnt + ')' : ''}</option>`;
+    });
+    if (emptyCabEmp > 0 || emptyCabRow > 0) {
+      html += `<option value="${RKH_EMPTY_VAL}">(Tanpa Cabang)${emptyCabEmp ? ' (' + emptyCabEmp + ')' : ''}</option>`;
+    }
+    cabangSel.innerHTML = html;
+    if (prev && Array.from(cabangSel.options).some(o => o.value === prev)) cabangSel.value = prev;
+  }
+
+  if (roleSel) {
+    const prev = roleSel.value;
+    const rMap = {};
+    empList.forEach(k => { const r = String(k.role || '').trim(); if (r) rMap[r.toLowerCase()] = r; });
+    rawList.forEach(r => { const rv = String(r.role || '').trim(); if (rv && rv !== '-') rMap[rv.toLowerCase()] = rv; });
+    let html = '<option value="">Semua Jabatan</option>';
+    Object.keys(rMap).sort((a, b) => rMap[a].localeCompare(rMap[b])).forEach(k => {
+      html += `<option value="${escapeHtml(rMap[k])}">${escapeHtml(rMap[k])}</option>`;
+    });
+    roleSel.innerHTML = html;
+    if (prev && Array.from(roleSel.options).some(o => o.value === prev)) roleSel.value = prev;
+  }
+
+  if (shiftSel) {
+    const prev = shiftSel.value;
+    const sMap = {};
+    let hasEmptyShift = false;
+    (globalShiftList || []).forEach(s => { const n = String(s.nama || '').trim(); if (n) sMap[n.toLowerCase()] = n; });
+    empList.forEach(k => {
+      const n = String(k.shiftDefault || '').trim();
+      if (!n || n === '-') hasEmptyShift = true; else sMap[n.toLowerCase()] = n;
+    });
+    rawList.forEach(r => {
+      const n = String(r.shift || '').trim();
+      if (n && n !== '-') sMap[n.toLowerCase()] = n;
+    });
+    let html = '<option value="">Semua Shift</option>';
+    Object.keys(sMap).sort((a, b) => sMap[a].localeCompare(sMap[b])).forEach(k => {
+      html += `<option value="${escapeHtml(sMap[k])}">${escapeHtml(sMap[k])}</option>`;
+    });
+    if (hasEmptyShift) html += `<option value="${RKH_EMPTY_VAL}">(Tanpa Shift)</option>`;
+    shiftSel.innerHTML = html;
+    if (prev && Array.from(shiftSel.options).some(o => o.value === prev)) shiftSel.value = prev;
+  }
+
+  refreshRkhEmployeeOptions_();
+}
+
+function refreshRkhEmployeeOptions_() {
+  const nikSel = document.getElementById('rkh-nik');
+  if (!nikSel) return;
+  const f = getRkhFilterState_();
+  const prevNik = nikSel.value;
+  const cabLower = f.cabang.toLowerCase();
+  const roleLower = f.role.toLowerCase();
+  const shiftLower = f.shift.toLowerCase();
+  const empStat = f.empStatus;
+
+  const empMap = {};
+  (globalKaryawanList || []).forEach(k => {
+    const nk = String(k.nik || '').trim();
+    if (!nk) return;
+    const st = String(k.status || 'AKTIF').trim().toUpperCase();
+    empMap[nk] = {
+      nik: nk,
+      nama: String(k.nama || nk).trim(),
+      cabang: String(k.cabang || '').trim(),
+      role: String(k.role || 'Karyawan').trim(),
+      shift: String(k.shiftDefault || '').trim(),
+      status: st === 'AKTIF' || !st ? 'AKTIF' : 'NONAKTIF'
+    };
+  });
+  (lastHrRekapRawData || []).forEach(r => {
+    const nk = String(r.nik || '').trim();
+    if (nk && !empMap[nk]) {
+      empMap[nk] = {
+        nik: nk,
+        nama: String(r.nama || nk).trim(),
+        cabang: String(r.cabangUser || '').trim(),
+        role: String(r.role || 'Karyawan').trim(),
+        shift: String(r.shift || '').trim(),
+        status: String(r.statusKaryawan || 'AKTIF').toUpperCase() === 'AKTIF' ? 'AKTIF' : 'NONAKTIF'
+      };
+    }
+  });
+
+  // Bila mode cabang = 'absen'/'either', ikut sertakan karyawan yang pernah absen di cabang tersebut
+  const emptyLower = RKH_EMPTY_VAL.toLowerCase();
+  const absenMatchSet = {};
+  if (cabLower && (f.cabangMode === 'absen' || f.cabangMode === 'either')) {
+    (lastHrRekapRawData || []).forEach(r => {
+      const rawCa = String(r.cabangAbsen || '').trim();
+      const ca = (rawCa === '-' ? '' : rawCa).toLowerCase();
+      const matched = cabLower === emptyLower ? !ca : ca === cabLower;
+      if (matched) absenMatchSet[String(r.nik || '').trim()] = true;
+    });
+  }
+
+  const list = Object.values(empMap).filter(k => {
+    if (cabLower) {
+      const cVal = k.cabang.toLowerCase();
+      const matchUser = cabLower === emptyLower ? !cVal : cVal === cabLower;
+      if (f.cabangMode === 'user' && !matchUser) return false;
+      if (f.cabangMode === 'absen' && !absenMatchSet[k.nik] && lastHrRekapRawData.length > 0) return false;
+      if (f.cabangMode === 'either' && !matchUser && !absenMatchSet[k.nik]) return false;
+    }
+    if (roleLower && k.role.toLowerCase() !== roleLower) return false;
+    if (shiftLower) {
+      const sv = k.shift.toLowerCase();
+      if (shiftLower === emptyLower ? Boolean(sv) : sv !== shiftLower) return false;
+    }
+    if (empStat && k.status !== empStat) return false;
+    return true;
+  }).sort((a, b) => a.nama.localeCompare(b.nama));
+
+  const cabLabel = f.cabang === RKH_EMPTY_VAL ? '(Tanpa Cabang)' : f.cabang;
+  const allLabel = f.cabang ? `Semua Karyawan ${cabLabel} (${list.length})` : `Semua Karyawan (${list.length})`;
+  let opts = `<option value="">${escapeHtml(allLabel)}</option>`;
+  list.forEach(k => {
+    const tagParts = [];
+    if (k.cabang) tagParts.push(k.cabang);
+    if (k.status !== 'AKTIF') tagParts.push('Nonaktif');
+    const suffix = tagParts.length ? ' — ' + tagParts.join(' · ') : '';
+    opts += `<option value="${escapeHtml(k.nik)}">${escapeHtml(k.nama)} (${escapeHtml(k.nik)})${escapeHtml(suffix)}</option>`;
+  });
+  nikSel.innerHTML = opts;
+  if (prevNik && list.some(k => k.nik === prevNik)) {
+    nikSel.value = prevNik;
+  } else {
+    nikSel.value = '';
+  }
+}
+
+function updateRkhQuickActive_(activeKey) {
+  document.querySelectorAll('#hr-sec-rekap-absen button[data-rkh-q]').forEach(btn => {
+    btn.classList.toggle('rkh-q-active', Boolean(activeKey && btn.dataset.rkhQ === activeKey));
+  });
+}
+
 function setRkhRange(type) {
   const now = new Date();
   let start, end;
-  if (type === 'today') { start = new Date(now); end = new Date(now); }
-  else if (type === 'week') {
+  const monthEl = document.getElementById('rkh-month');
+  const yearEl = document.getElementById('rkh-year');
+  if (type === 'today') {
+    start = new Date(now); end = new Date(now);
+    if (monthEl) monthEl.value = '';
+    if (yearEl) yearEl.value = '';
+  } else if (type === 'week') {
     const day = now.getDay();
     const diff = now.getDate() - day + (day === 0 ? -6 : 1);
     start = new Date(now.getFullYear(), now.getMonth(), diff);
     end = new Date(start); end.setDate(end.getDate() + 6);
+    if (monthEl) monthEl.value = '';
+    if (yearEl) yearEl.value = '';
+  } else if (type === 'prev_month') {
+    start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    end = new Date(now.getFullYear(), now.getMonth(), 0);
+    if (monthEl) monthEl.value = start.getFullYear() + '-' + String(start.getMonth() + 1).padStart(2, '0');
+    if (yearEl) yearEl.value = '';
+  } else if (type === 'month') {
+    start = new Date(now.getFullYear(), now.getMonth(), 1);
+    end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    if (monthEl) monthEl.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    if (yearEl) yearEl.value = '';
+  } else {
+    start = new Date(now.getFullYear(), 0, 1);
+    end = new Date(now.getFullYear(), 11, 31);
+    if (monthEl) monthEl.value = '';
+    if (yearEl) yearEl.value = String(now.getFullYear());
   }
-  else if (type === 'month') { start = new Date(now.getFullYear(), now.getMonth(), 1); end = new Date(now.getFullYear(), now.getMonth() + 1, 0); }
-  else { start = new Date(now.getFullYear(), 0, 1); end = new Date(now.getFullYear(), 11, 31); }
   document.getElementById('rkh-start').value = getLocalDateString(start);
   document.getElementById('rkh-end').value = getLocalDateString(end);
-  document.getElementById('rkh-month').value = '';
-  document.getElementById('rkh-year').value = '';
+  updateRkhQuickActive_(type);
   loadHrRekapAbsensi(true);
+}
+
+function onRkhDateInputChange() {
+  const monthEl = document.getElementById('rkh-month');
+  const yearEl = document.getElementById('rkh-year');
+  if (monthEl) monthEl.value = '';
+  if (yearEl) yearEl.value = '';
+  updateRkhQuickActive_('');
 }
 
 function applyRkhMonth() {
   const val = document.getElementById('rkh-month').value;
   if (!val) return;
   const parts = val.split('-').map(Number);
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return;
   const start = new Date(parts[0], parts[1] - 1, 1);
   const end = new Date(parts[0], parts[1], 0);
   document.getElementById('rkh-start').value = getLocalDateString(start);
   document.getElementById('rkh-end').value = getLocalDateString(end);
-  document.getElementById('rkh-year').value = '';
+  const yearEl = document.getElementById('rkh-year');
+  if (yearEl) yearEl.value = '';
+  const now = new Date();
+  const curYM = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  const prevD = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const prevYM = prevD.getFullYear() + '-' + String(prevD.getMonth() + 1).padStart(2, '0');
+  updateRkhQuickActive_(val === curYM ? 'month' : (val === prevYM ? 'prev_month' : ''));
+  loadHrRekapAbsensi(false);
 }
+
 function applyRkhYear() {
   const y = document.getElementById('rkh-year').value;
   if (!y) return;
   document.getElementById('rkh-start').value = y + '-01-01';
   document.getElementById('rkh-end').value = y + '-12-31';
-  document.getElementById('rkh-month').value = '';
+  const monthEl = document.getElementById('rkh-month');
+  if (monthEl) monthEl.value = '';
+  updateRkhQuickActive_(String(new Date().getFullYear()) === String(y) ? 'year' : '');
+  loadHrRekapAbsensi(false);
+}
+
+function onRkhCabangChange() {
+  updateRkhCabangHint_();
+  refreshRkhEmployeeOptions_();
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+}
+
+function onRkhOrgFilterChange() {
+  refreshRkhEmployeeOptions_();
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+}
+
+function updateRkhCabangHint_() {
+  const hint = document.getElementById('rkh-cabang-mode-hint');
+  const modeSel = document.getElementById('rkh-cabang-mode');
+  const cabSel = document.getElementById('rkh-cabang');
+  if (!hint || !modeSel || !cabSel) return;
+  const active = Boolean(cabSel.value);
+  modeSel.disabled = !active;
+  hint.classList.toggle('hidden', !active);
+  if (active) {
+    const mode = modeSel.value;
+    if (mode === 'user') hint.textContent = 'Menampilkan karyawan yang terdaftar di cabang ini.';
+    else if (mode === 'absen') hint.textContent = 'Menampilkan record absensi di lokasi cabang ini.';
+    else hint.textContent = 'Menampilkan jika cabang profil ATAU lokasi absen cocok.';
+  }
+}
+
+function resetRkhFilters() {
+  ['rkh-cabang','rkh-role','rkh-shift','rkh-nik','rkh-emp-status','rkh-status-absen','rkh-search','rkh-min-telat','rkh-min-lembur'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const modeEl = document.getElementById('rkh-cabang-mode'); if (modeEl) modeEl.value = 'user';
+  const sortEl = document.getElementById('rkh-sort'); if (sortEl) sortEl.value = 'nama_asc';
+  const viewEl = document.getElementById('rkh-view'); if (viewEl) viewEl.value = 'all';
+  updateRkhCabangHint_();
+  refreshRkhEmployeeOptions_();
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+}
+
+function clearSingleRkhFilter(key) {
+  const map = {
+    cabang: 'rkh-cabang', cabangMode: 'rkh-cabang-mode', role: 'rkh-role', shift: 'rkh-shift',
+    nik: 'rkh-nik', empStatus: 'rkh-emp-status', statusAbsen: 'rkh-status-absen',
+    search: 'rkh-search', minTelat: 'rkh-min-telat', minLembur: 'rkh-min-lembur'
+  };
+  const el = document.getElementById(map[key]);
+  if (el) el.value = key === 'cabangMode' ? 'user' : '';
+  if (key === 'cabang' || key === 'role' || key === 'shift' || key === 'empStatus') refreshRkhEmployeeOptions_();
+  updateRkhCabangHint_();
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+}
+
+function selectRkhBranchQuick(branchVal) {
+  const cabSel = document.getElementById('rkh-cabang');
+  if (!cabSel) return;
+  const target = branchVal === '__EMPTY__' ? RKH_EMPTY_VAL : branchVal;
+  cabSel.value = (cabSel.value === target) ? '' : target;
+  const viewEl = document.getElementById('rkh-view');
+  if (cabSel.value && viewEl && viewEl.value === 'branch_only') viewEl.value = 'branch';
+  onRkhCabangChange();
+}
+
+function selectRkhEmployeeQuick(nikVal) {
+  const nikSel = document.getElementById('rkh-nik');
+  const viewEl = document.getElementById('rkh-view');
+  if (!nikSel) return;
+  if (!Array.from(nikSel.options).some(o => o.value === nikVal)) {
+    refreshRkhEmployeeOptions_();
+  }
+  nikSel.value = nikVal;
+  if (viewEl && (viewEl.value === 'summary' || viewEl.value === 'branch_only')) viewEl.value = 'all';
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+  const detailAnchor = document.getElementById('rkh-detail-anchor');
+  if (detailAnchor) detailAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showMoreRkhDetail() {
+  lastHrRekapDetailLimit += RKH_DETAIL_PAGE_SIZE;
+  applyRkhClientFilters();
+}
+
+function renderRkhActiveChips_(f) {
+  const chipsEl = document.getElementById('rkh-active-chips');
+  const countEl = document.getElementById('rkh-active-count');
+  const chips = [];
+  const cabLbl = f.cabang === RKH_EMPTY_VAL ? '(Tanpa Cabang)' : f.cabang;
+  const modeLbl = { user: 'Profil', absen: 'Lokasi Absen', either: 'Profil / Lokasi' }[f.cabangMode] || 'Profil';
+  const statAbsLbl = {
+    TEPAT_WAKTU: 'Tepat Waktu', TERLAMBAT: 'Terlambat', PULANG_AWAL: 'Pulang Awal',
+    LEMBUR: 'Lembur > 0m', BELUM_PULANG: 'Belum Pulang', IZIN_KELUAR: 'Ada Izin Keluar', LENGKAP: 'Lengkap'
+  };
+  if (f.cabang) chips.push({ key: 'cabang', label: `Cabang: ${cabLbl} (${modeLbl})` });
+  if (f.role) chips.push({ key: 'role', label: `Jabatan: ${f.role}` });
+  if (f.shift) chips.push({ key: 'shift', label: `Shift: ${f.shift === RKH_EMPTY_VAL ? '(Tanpa Shift)' : f.shift}` });
+  if (f.nik) {
+    const u = buildRkhUserIndex_()[f.nik];
+    chips.push({ key: 'nik', label: `Karyawan: ${u ? u.nama : f.nik}` });
+  }
+  if (f.empStatus) chips.push({ key: 'empStatus', label: `Akun: ${f.empStatus === 'AKTIF' ? 'Aktif' : 'Nonaktif'}` });
+  if (f.statusAbsen) chips.push({ key: 'statusAbsen', label: `Status: ${statAbsLbl[f.statusAbsen] || f.statusAbsen}` });
+  if (f.minTelat > 0) chips.push({ key: 'minTelat', label: `Min. Telat: ≥${f.minTelat}m` });
+  if (f.minLembur > 0) chips.push({ key: 'minLembur', label: `Min. Lembur: ≥${f.minLembur}m` });
+  if (f.search) chips.push({ key: 'search', label: `Cari: "${f.search}"` });
+
+  if (countEl) {
+    countEl.textContent = chips.length + ' filter aktif';
+    countEl.classList.toggle('hidden', chips.length === 0);
+  }
+  if (chipsEl) {
+    if (chips.length === 0) {
+      chipsEl.innerHTML = '';
+      chipsEl.classList.add('hidden');
+    } else {
+      chipsEl.innerHTML = chips.map(c =>
+        `<span class="rkh-chip">${escapeHtml(c.label)}<button type="button" onclick="clearSingleRkhFilter('${c.key}')" aria-label="Hapus filter ${escapeHtml(c.label)}">&times;</button></span>`
+      ).join('');
+      chipsEl.classList.remove('hidden');
+    }
+  }
+}
+
+function computeRkhFiltered_(rawRows, f) {
+  const userIdx = buildRkhUserIndex_();
+  const cabLower = f.cabang.toLowerCase();
+  const roleLower = f.role.toLowerCase();
+  const shiftLower = f.shift.toLowerCase();
+  const searchLower = f.search.toLowerCase();
+
+  const emptyLower = RKH_EMPTY_VAL.toLowerCase();
+  const matchCab = (val) => cabLower === emptyLower ? !val : String(val || '').trim().toLowerCase() === cabLower;
+
+  const filteredData = [];
+  const rekapMap = {};
+  const branchMap = {};
+  const totals = {
+    karyawan: 0, hadir: 0, tepatWaktu: 0, terlambat: 0, menitTelat: 0,
+    pulangAwal: 0, menitPulangAwal: 0, menitLembur: 0, belumPulang: 0,
+    izinKeluarMenit: 0, izinKeluarCount: 0, jamKerjaMins: 0
+  };
+
+  for (let i = 0; i < rawRows.length; i++) {
+    const item = normalizeRkhRow_(rawRows[i], userIdx);
+    if (f.nik && item.nik !== f.nik) continue;
+    if (cabLower) {
+      const mUser = matchCab(item.cabangUser);
+      const mAbsen = matchCab(item.cabangAbsen);
+      if (f.cabangMode === 'user' && !mUser) continue;
+      if (f.cabangMode === 'absen' && !mAbsen) continue;
+      if (f.cabangMode === 'either' && !mUser && !mAbsen) continue;
+    }
+    if (roleLower && item.role.toLowerCase() !== roleLower) continue;
+    if (shiftLower) {
+      const sVal = item.shift.toLowerCase();
+      if (shiftLower === emptyLower ? Boolean(sVal) : sVal !== shiftLower) continue;
+    }
+    if (f.empStatus && item.statusKaryawan !== f.empStatus) continue;
+    if (f.statusAbsen === 'TEPAT_WAKTU' && item.isLate) continue;
+    if (f.statusAbsen === 'TERLAMBAT' && !item.isLate) continue;
+    if (f.statusAbsen === 'PULANG_AWAL' && item.menitPulangAwal <= 0) continue;
+    if (f.statusAbsen === 'LEMBUR' && item.menitLembur <= 0) continue;
+    if (f.statusAbsen === 'BELUM_PULANG' && !item.belumPulang) continue;
+    if (f.statusAbsen === 'IZIN_KELUAR' && !item.adaIzinKeluar) continue;
+    if (f.statusAbsen === 'LENGKAP' && item.belumPulang) continue;
+    if (f.minTelat > 0 && item.menitTerlambat < f.minTelat) continue;
+    if (f.minLembur > 0 && item.menitLembur < f.minLembur) continue;
+    if (searchLower) {
+      const hay = [item.nik, item.nama, item.cabangUser, item.cabangAbsen, item.role, item.shift, item.lokasi, item.tanggal].join(' ').toLowerCase();
+      if (hay.indexOf(searchLower) === -1) continue;
+    }
+
+    filteredData.push(item);
+
+    // Agregasi per karyawan
+    if (!rekapMap[item.nik]) {
+      rekapMap[item.nik] = {
+        nik: item.nik, nama: item.nama, cabang: item.cabangUser || '',
+        role: item.role, shift: item.shift || '-', statusKaryawan: item.statusKaryawan,
+        cabangAbsenSet: {}, totalHadir: 0, hariTepatWaktu: 0, hariTerlambat: 0, totalTerlambat: 0,
+        totalMenitTelat: 0, hariPulangAwal: 0, totalMenitPulangAwal: 0,
+        hariLembur: 0, totalMenitLembur: 0, hariBelumPulang: 0,
+        hariIzinKeluar: 0, totalIzinKeluarCount: 0, totalDurasiKeluar: 0, totalJamKerjaMins: 0
+      };
+    }
+    const rk = rekapMap[item.nik];
+    rk.totalHadir++;
+    if (item.cabangAbsen) rk.cabangAbsenSet[item.cabangAbsen] = true;
+    if (item.isLate) { rk.hariTerlambat++; rk.totalTerlambat++; totals.terlambat++; }
+    else { rk.hariTepatWaktu++; totals.tepatWaktu++; }
+    if (item.menitPulangAwal > 0) { rk.hariPulangAwal++; totals.pulangAwal++; }
+    if (item.menitLembur > 0) rk.hariLembur++;
+    if (item.belumPulang) { rk.hariBelumPulang++; totals.belumPulang++; }
+    if (item.adaIzinKeluar) { rk.hariIzinKeluar++; rk.totalIzinKeluarCount += item.detailIzinKeluar.length; totals.izinKeluarCount += item.detailIzinKeluar.length; }
+    rk.totalMenitTelat += item.menitTerlambat;
+    rk.totalMenitPulangAwal += item.menitPulangAwal;
+    rk.totalMenitLembur += item.menitLembur;
+    rk.totalDurasiKeluar += item.durasiKeluarMenit;
+    rk.totalJamKerjaMins += item.jamKerjaMins;
+
+    // Agregasi per cabang (ikuti basis filter cabang)
+    const brKeyRaw = f.cabangMode === 'absen' ? (item.cabangAbsen || '') : (item.cabangUser || '');
+    const brKey = brKeyRaw ? brKeyRaw : RKH_EMPTY_VAL;
+    const brLabel = brKeyRaw ? brKeyRaw : '(Tanpa Cabang)';
+    if (!branchMap[brKey]) {
+      branchMap[brKey] = {
+        key: brKey, label: brLabel, empSet: {}, totalKaryawan: 0,
+        totalHadir: 0, hariTepatWaktu: 0, hariTerlambat: 0, totalMenitTelat: 0,
+        hariPulangAwal: 0, totalMenitPulangAwal: 0, totalMenitLembur: 0,
+        hariBelumPulang: 0, totalDurasiKeluar: 0, totalJamKerjaMins: 0
+      };
+    }
+    const br = branchMap[brKey];
+    br.empSet[item.nik] = true;
+    br.totalHadir++;
+    if (item.isLate) br.hariTerlambat++; else br.hariTepatWaktu++;
+    if (item.menitPulangAwal > 0) br.hariPulangAwal++;
+    if (item.belumPulang) br.hariBelumPulang++;
+    br.totalMenitTelat += item.menitTerlambat;
+    br.totalMenitPulangAwal += item.menitPulangAwal;
+    br.totalMenitLembur += item.menitLembur;
+    br.totalDurasiKeluar += item.durasiKeluarMenit;
+    br.totalJamKerjaMins += item.jamKerjaMins;
+
+    totals.hadir++;
+    totals.menitTelat += item.menitTerlambat;
+    totals.menitPulangAwal += item.menitPulangAwal;
+    totals.menitLembur += item.menitLembur;
+    totals.izinKeluarMenit += item.durasiKeluarMenit;
+    totals.jamKerjaMins += item.jamKerjaMins;
+  }
+
+  const rekapArr = Object.values(rekapMap).map(rk => {
+    rk.totalJamKerjaFormatted = formatJamMins_(rk.totalJamKerjaMins);
+    rk.onTimeRate = rk.totalHadir > 0 ? Math.round(((rk.totalHadir - rk.hariTerlambat) / rk.totalHadir) * 100) : 0;
+    rk.cabangAbsenList = Object.keys(rk.cabangAbsenSet).sort();
+    delete rk.cabangAbsenSet;
+    return rk;
+  });
+
+  const s = f.sort || 'nama_asc';
+  rekapArr.sort((a, b) => {
+    if (s === 'nama_desc') return b.nama.localeCompare(a.nama);
+    if (s === 'cabang_asc') {
+      const cc = (a.cabang || 'zzz').localeCompare(b.cabang || 'zzz');
+      return cc !== 0 ? cc : a.nama.localeCompare(b.nama);
+    }
+    if (s === 'hadir_desc') return (b.totalHadir - a.totalHadir) || a.nama.localeCompare(b.nama);
+    if (s === 'telat_hari_desc') return (b.hariTerlambat - a.hariTerlambat) || (b.totalMenitTelat - a.totalMenitTelat) || a.nama.localeCompare(b.nama);
+    if (s === 'telat_menit_desc') return (b.totalMenitTelat - a.totalMenitTelat) || a.nama.localeCompare(b.nama);
+    if (s === 'lembur_desc') return (b.totalMenitLembur - a.totalMenitLembur) || a.nama.localeCompare(b.nama);
+    if (s === 'jamkerja_desc') return (b.totalJamKerjaMins - a.totalJamKerjaMins) || a.nama.localeCompare(b.nama);
+    if (s === 'ontime_asc') return (a.onTimeRate - b.onTimeRate) || (b.hariTerlambat - a.hariTerlambat) || a.nama.localeCompare(b.nama);
+    if (s === 'ontime_desc') return (b.onTimeRate - a.onTimeRate) || (b.totalHadir - a.totalHadir) || a.nama.localeCompare(b.nama);
+    return a.nama.localeCompare(b.nama);
+  });
+
+  const branchArr = Object.values(branchMap).map(br => {
+    br.totalKaryawan = Object.keys(br.empSet).length;
+    delete br.empSet;
+    br.onTimeRate = br.totalHadir > 0 ? Math.round(((br.totalHadir - br.hariTerlambat) / br.totalHadir) * 100) : 0;
+    br.totalJamKerjaFormatted = formatJamMins_(br.totalJamKerjaMins);
+    return br;
+  }).sort((a, b) => a.label.localeCompare(b.label));
+
+  filteredData.sort((a, b) => {
+    const dc = String(b.tanggal || '').localeCompare(String(a.tanggal || ''));
+    if (dc !== 0) return dc;
+    const jc = String(b.jamMasuk || '').localeCompare(String(a.jamMasuk || ''));
+    if (jc !== 0) return jc;
+    return String(a.nama || '').localeCompare(String(b.nama || ''));
+  });
+
+  totals.karyawan = rekapArr.length;
+  totals.onTimeRate = totals.hadir > 0 ? Math.round(((totals.hadir - totals.terlambat) / totals.hadir) * 100) : 0;
+  totals.jamKerjaFormatted = formatJamMins_(totals.jamKerjaMins);
+
+  return { data: filteredData, rekap: rekapArr, branches: branchArr, totals: totals };
 }
 
 function loadHrRekapAbsensi(force) {
-  const start = document.getElementById('rkh-start').value;
-  const end = document.getElementById('rkh-end').value;
-  const nik = document.getElementById('rkh-nik').value;
+  const f = getRkhFilterState_();
+  const start = f.start, end = f.end;
   const container = document.getElementById('rkh-result-container');
   if (!start || !end) { showToast('Pilih rentang tanggal!', 'warning'); return; }
   if (start > end) { showToast('Tanggal mulai tidak boleh melebihi tanggal akhir!', 'warning'); return; }
-  const ck = start + '|' + end + '|' + nik;
+  const ck = start + '|' + end;
+  updateRkhCabangHint_();
+  lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
+
+  if (!force && lastHrRekapRawStart === start && lastHrRekapRawEnd === end && Array.isArray(lastHrRekapRawData)) {
+    applyRkhClientFilters();
+    return;
+  }
   if (!force) {
     const cached = getCached('rekapAbsenHR', ck);
-    if (cached) { renderHrRekapAbsensi(cached.data, cached.rekap, start, end, nik); return; }
-  }
-  container.innerHTML = '<div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-slate-100"><i class="fa-solid fa-spinner fa-spin text-3xl text-blue-200 mb-2"></i><p class="text-xs font-medium text-slate-500">Memuat data...</p></div>';
-  let url = `${APPS_SCRIPT_URL}?action=getLaporanAbsensi&startDate=${start}&endDate=${end}`;
-  if (nik) url += `&nik=${encodeURIComponent(nik)}`;
-  fetch(url).then(r => r.json()).then(res => {
-    if (res.status !== 'success') {
-      container.innerHTML = '<div class="text-center py-6 text-xs text-red-500 bg-white rounded-2xl border border-red-100">Gagal memuat data</div>';
+    if (cached) {
+      lastHrRekapRawData = cached.data || [];
+      lastHrRekapRawStart = start;
+      lastHrRekapRawEnd = end;
+      populateRkhDropdowns();
+      applyRkhClientFilters();
       return;
     }
-    setCached('rekapAbsenHR', { data: res.data || [], rekap: res.rekap || [] }, ck, DEFAULT_CACHE_TTL);
-    renderHrRekapAbsensi(res.data || [], res.rekap || [], start, end, nik);
+  }
+  container.innerHTML = '<div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-slate-100"><i class="fa-solid fa-spinner fa-spin text-3xl text-blue-200 mb-2"></i><p class="text-xs font-medium text-slate-500">Memuat data rekap...</p></div>';
+  const url = `${APPS_SCRIPT_URL}?action=getLaporanAbsensi&startDate=${encodeURIComponent(start)}&endDate=${encodeURIComponent(end)}`;
+  fetch(url).then(r => r.json()).then(res => {
+    if (res.status !== 'success') {
+      container.innerHTML = `<div class="text-center py-6 text-xs text-red-500 bg-white rounded-2xl border border-red-100">${escapeHtml(res.message || 'Gagal memuat data')}</div>`;
+      return;
+    }
+    const raw = res.data || [];
+    lastHrRekapRawData = raw;
+    lastHrRekapRawStart = start;
+    lastHrRekapRawEnd = end;
+    setCached('rekapAbsenHR', { data: raw, rekap: res.rekap || [] }, ck, DEFAULT_CACHE_TTL);
+    populateRkhDropdowns();
+    applyRkhClientFilters();
   }).catch(err => {
     container.innerHTML = '<div class="text-center py-6 text-xs text-red-500 bg-white rounded-2xl border border-red-100">Error: ' + escapeHtml(err.message) + '</div>';
   });
 }
 
-function renderHrRekapAbsensi(data, rekap, start, end, nikFilter) {
+function applyRkhClientFilters() {
+  updateRkhCabangHint_();
+  const f = getRkhFilterState_();
+  renderRkhActiveChips_(f);
+  if (!lastHrRekapRawStart || !lastHrRekapRawEnd) {
+    return;
+  }
+  if (f.start && f.end && (f.start !== lastHrRekapRawStart || f.end !== lastHrRekapRawEnd)) {
+    const notice = document.getElementById('rkh-stale-date-note');
+    if (!notice) {
+      const container = document.getElementById('rkh-result-container');
+      if (container) {
+        const div = document.createElement('div');
+        div.id = 'rkh-stale-date-note';
+        div.className = 'bg-amber-50 border border-amber-200 text-amber-800 px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center justify-between gap-2';
+        div.innerHTML = `<span><i class="fa-solid fa-circle-info mr-1"></i> Rentang tanggal berubah. Klik <b>Tampilkan Rekap</b> untuk memuat periode ${escapeHtml(f.start)} → ${escapeHtml(f.end)}.</span><button type="button" onclick="loadHrRekapAbsensi(true)" class="px-2.5 py-1 bg-amber-600 text-white rounded-lg text-[10px] font-bold flex-shrink-0">Muat Sekarang</button>`;
+        container.prepend(div);
+      }
+    }
+    return;
+  }
+  const computed = computeRkhFiltered_(lastHrRekapRawData || [], f);
+  renderHrRekapAbsensi(computed, f, lastHrRekapRawStart, lastHrRekapRawEnd);
+}
+
+function rateColorClass_(rate) {
+  if (rate >= 90) return { badge: 'bg-emerald-100 text-emerald-700', bar: '#10b981', text: 'text-emerald-600' };
+  if (rate >= 70) return { badge: 'bg-amber-100 text-amber-700', bar: '#f59e0b', text: 'text-amber-600' };
+  return { badge: 'bg-red-100 text-red-700', bar: '#ef4444', text: 'text-red-600' };
+}
+
+function renderHrRekapAbsensi(computed, f, start, end) {
+  const data = computed.data || [];
+  const rekap = computed.rekap || [];
+  const branches = computed.branches || [];
+  const totals = computed.totals || {};
+
   lastHrRekapData = data;
   lastHrRekapSummary = rekap;
+  lastHrRekapBranchSummary = branches;
   lastHrRekapStart = start;
   lastHrRekapEnd = end;
+  lastHrRekapFilterMeta = f;
+
   const container = document.getElementById('rkh-result-container');
+  const view = f.view || 'all';
+  const showBranches = (view === 'branch' || view === 'branch_only') && branches.length > 0;
+  const showSummary = (view === 'all' || view === 'branch' || view === 'summary');
+  const showDetail = (view === 'all' || view === 'detail');
+  const scopeLabel = f.cabang ? (f.cabang === RKH_EMPTY_VAL ? '(Tanpa Cabang)' : f.cabang) : 'Semua Cabang';
+
   let html = '';
-  if (rekap.length > 0) {
-    html += `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2">
-      <div class="flex justify-between items-center border-b pb-2 gap-2">
-        <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5 truncate"><i class="fa-solid fa-users text-primary"></i> Ringkasan ${nikFilter ? '1 Karyawan' : rekap.length + ' Karyawan'}</h3>
-        <span class="text-[10px] text-slate-400 font-semibold flex-shrink-0">${escapeHtml(start)} → ${escapeHtml(end)}</span>
+
+  // KPI Ringkasan Keseluruhan sesuai filter
+  if (totals.hadir > 0) {
+    const tc = rateColorClass_(totals.onTimeRate);
+    html += `<div class="rkh-panel bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-2">
+        <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-chart-simple text-primary"></i> Ringkasan Terfilter · <span class="text-primary">${escapeHtml(scopeLabel)}</span></h3>
+        <span class="text-[10px] text-slate-500 font-semibold">${escapeHtml(start)} → ${escapeHtml(end)}</span>
       </div>
-      <div class="space-y-2">`;
-    rekap.forEach(r => {
-      const attRate = r.totalHadir > 0 ? Math.round(((r.totalHadir - r.hariTerlambat) / r.totalHadir) * 100) : 0;
-      html += `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+      <div class="rkh-kpi-grid">
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Karyawan</p><p class="rkh-kpi-val">${totals.karyawan}</p><p class="rkh-kpi-sub">${branches.length} cabang</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Total Hadir</p><p class="rkh-kpi-val text-emerald-600">${totals.hadir}</p><p class="rkh-kpi-sub">${totals.tepatWaktu} tepat waktu</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Terlambat</p><p class="rkh-kpi-val text-red-600">${totals.terlambat}</p><p class="rkh-kpi-sub">${totals.menitTelat} menit total</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Pulang Awal</p><p class="rkh-kpi-val text-amber-600">${totals.pulangAwal}</p><p class="rkh-kpi-sub">${totals.menitPulangAwal} menit</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Total Lembur</p><p class="rkh-kpi-val text-blue-600">${formatJamMins_(totals.menitLembur).replace(' Menit','m').replace(' Jam ','j ')}</p><p class="rkh-kpi-sub">${totals.menitLembur} menit</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Belum Pulang</p><p class="rkh-kpi-val ${totals.belumPulang > 0 ? 'text-amber-600' : 'text-slate-500'}">${totals.belumPulang}</p><p class="rkh-kpi-sub">record aktif</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Izin Keluar</p><p class="rkh-kpi-val">${totals.izinKeluarMenit}m</p><p class="rkh-kpi-sub">${totals.izinKeluarCount} kali</p></div>
+        <div class="rkh-kpi"><p class="rkh-kpi-lbl">Total Jam Kerja &amp; On-Time</p>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <p class="rkh-kpi-val text-primary" style="font-size:1.05rem">${escapeHtml(totals.jamKerjaFormatted)}</p>
+            <span class="${tc.badge} text-[10px] font-extrabold px-2 py-0.5 rounded-full">${totals.onTimeRate}% On-Time</span>
+          </div>
+          <div class="rkh-bar-track"><div class="rkh-bar-fill" style="width:${totals.onTimeRate}%;background:${tc.bar}"></div></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // Rekap per Cabang
+  if (showBranches) {
+    const basisTxt = f.cabangMode === 'absen' ? 'Lokasi Absen' : 'Cabang Terdaftar';
+    html += `<div class="rkh-panel bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+        <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-building text-primary"></i> Rekap per Cabang (${branches.length})</h3>
+        <span class="text-[10px] text-slate-400 font-semibold">Basis: ${basisTxt} · Klik cabang untuk memfilter</span>
+      </div>
+      <div class="rkh-branch-grid">`;
+    branches.forEach(br => {
+      const rc = rateColorClass_(br.onTimeRate);
+      const isAct = f.cabang && ((f.cabang === RKH_EMPTY_VAL && br.key === RKH_EMPTY_VAL) || f.cabang.toLowerCase() === br.label.toLowerCase());
+      html += `<button type="button" data-rkh-branch="${escapeHtml(br.key)}" onclick="selectRkhBranchQuick(this.getAttribute('data-rkh-branch'))" class="rkh-branch-card ${isAct ? 'active' : ''}">
         <div class="flex justify-between items-start gap-2">
-          <div class="min-w-0 flex-1"><p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.nama)}</p>
-            <p class="text-[9px] text-slate-400 truncate">NIK: ${escapeHtml(r.nik)}</p></div>
-          <span class="bg-emerald-100 text-emerald-700 text-[9px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0">${attRate}% On-Time</span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(br.label)}</p>
+            <p class="text-[10px] text-slate-500">${br.totalKaryawan} karyawan · ${br.totalHadir} hadir</p>
+          </div>
+          <span class="${rc.badge} text-[9px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0">${br.onTimeRate}% On-Time</span>
+        </div>
+        <div class="rkh-bar-track"><div class="rkh-bar-fill" style="width:${br.onTimeRate}%;background:${rc.bar}"></div></div>
+        <div class="grid grid-cols-3 gap-1 mt-2 text-center text-[9px]">
+          <div class="bg-white rounded p-1 border"><p class="text-slate-400 text-[8px]">TELAT</p><p class="font-black text-red-600">${br.hariTerlambat} (${br.totalMenitTelat}m)</p></div>
+          <div class="bg-white rounded p-1 border"><p class="text-slate-400 text-[8px]">LEMBUR</p><p class="font-black text-blue-600">${br.totalMenitLembur}m</p></div>
+          <div class="bg-white rounded p-1 border"><p class="text-slate-400 text-[8px]">IZIN</p><p class="font-black text-slate-700">${br.totalDurasiKeluar}m</p></div>
+        </div>
+        <p class="text-[9px] text-slate-500 mt-1.5 font-semibold"><i class="fa-solid fa-business-time mr-1 text-primary"></i>${escapeHtml(br.totalJamKerjaFormatted)}</p>
+      </button>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Kosong
+  if (rekap.length === 0) {
+    html += `<div class="rkh-panel bg-white p-8 rounded-2xl border border-slate-100 text-center space-y-3">
+      <i class="fa-solid fa-inbox text-4xl text-blue-200"></i>
+      <div>
+        <p class="text-xs font-bold text-slate-700">Tidak ada data absensi yang cocok dengan filter ini.</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Coba ubah cabang, status kehadiran, atau perluas rentang tanggal.</p>
+      </div>
+      <button type="button" onclick="resetRkhFilters()" class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Filter</button>
+    </div>`;
+    container.innerHTML = html;
+    return;
+  }
+
+  // Ringkasan per Karyawan
+  if (showSummary) {
+    html += `<div class="rkh-panel bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap justify-between items-center border-b pb-2 gap-2">
+        <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5 truncate"><i class="fa-solid fa-users text-primary"></i> Ringkasan ${rekap.length} Karyawan</h3>
+        <span class="text-[10px] text-slate-400 font-semibold flex-shrink-0">Klik kartu untuk lihat detail harian</span>
+      </div>
+      <div class="rkh-summary-grid">`;
+    rekap.forEach(r => {
+      const attRate = r.onTimeRate;
+      const rc = rateColorClass_(attRate);
+      html += `<div role="button" tabindex="0" data-rkh-nik="${escapeHtml(r.nik)}" onclick="selectRkhEmployeeQuick(this.getAttribute('data-rkh-nik'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRkhEmployeeQuick(this.getAttribute('data-rkh-nik'))}" class="rkh-sum-card bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+        <div class="flex justify-between items-start gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.nama)}</p>
+            <p class="text-[9px] text-slate-400 truncate">NIK: ${escapeHtml(r.nik)} · ${escapeHtml(r.role || '-')}</p>
+          </div>
+          <span class="${rc.badge} text-[9px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0">${attRate}% On-Time</span>
+        </div>
+        <div class="flex flex-wrap gap-1">
+          <span class="rkh-tag rkh-tag-cab"><i class="fa-solid fa-building text-[8px]"></i> ${escapeHtml(r.cabang || 'Tanpa Cabang')}</span>
+          ${r.shift && r.shift !== '-' ? `<span class="rkh-tag"><i class="fa-regular fa-clock text-[8px]"></i> ${escapeHtml(r.shift)}</span>` : ''}
+          ${r.statusKaryawan !== 'AKTIF' ? `<span class="rkh-tag rkh-tag-bad">Nonaktif</span>` : ''}
+          ${r.hariBelumPulang > 0 ? `<span class="rkh-tag rkh-tag-warn">${r.hariBelumPulang} belum pulang</span>` : ''}
+          ${r.hariPulangAwal > 0 ? `<span class="rkh-tag rkh-tag-warn">${r.hariPulangAwal}x P.Awal</span>` : ''}
         </div>
         <div class="grid grid-cols-4 gap-1 text-center text-[9px]">
           <div class="bg-white rounded p-1 border"><p class="text-slate-400 text-[8px]">HADIR</p><p class="font-black text-slate-800">${r.totalHadir}</p></div>
@@ -5290,22 +6223,21 @@ function renderHrRekapAbsensi(data, rekap, start, end, nikFilter) {
       </div>`;
     });
     html += `</div></div>`;
-  } else {
-    html += `<div class="bg-white p-6 rounded-2xl border border-slate-100 text-center">
-      <i class="fa-solid fa-inbox text-4xl text-blue-200 mb-2"></i>
-      <p class="text-xs text-slate-500">Tidak ada data absensi pada rentang ini.</p></div>`;
   }
 
-  if (data.length > 0 && (nikFilter || data.length <= 200)) {
-    html += `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2 mt-4">
-      <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5 border-b pb-2">
-        <i class="fa-solid fa-list text-primary"></i> Detail Absensi (${data.length} record)
-        ${!nikFilter ? '<span class="text-[9px] text-amber-600 font-normal ml-auto flex-shrink-0">Pilih karyawan untuk detail</span>' : ''}
-      </h3>
-      <div class="space-y-2 max-h-[600px] overflow-y-auto custom-scroll pr-1">`;
-    data.forEach(item => {
-      const isLate = String(item.tipeMasuk || '').toLowerCase().indexOf('terlambat') !== -1;
-      const badgeColor = isLate ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700';
+  // Detail Absensi (selalu tersedia dengan pagination!)
+  if (showDetail && data.length > 0) {
+    const shown = data.slice(0, lastHrRekapDetailLimit);
+    const remain = data.length - shown.length;
+    html += `<div id="rkh-detail-anchor" class="rkh-panel bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap justify-between items-center border-b pb-2 gap-2">
+        <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-list text-primary"></i> Detail Absensi (${data.length} record)</h3>
+        <span class="text-[10px] text-slate-400 font-semibold">Menampilkan ${shown.length} dari ${data.length}</span>
+      </div>
+      <div class="rkh-detail-grid">`;
+    shown.forEach(item => {
+      const badgeColor = item.isLate ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700';
+      const crossBranch = item.cabangUser && item.cabangAbsen && item.cabangUser.toLowerCase() !== item.cabangAbsen.toLowerCase();
       const fotoLink = item.fotoUrl && String(item.fotoUrl).indexOf('http') === 0
         ? `<a href="#" data-private-file="${escapeHtml(item.fotoUrl)}" class="text-primary text-[9px] underline font-bold ml-auto"><i class="fa-solid fa-camera"></i> Foto Masuk</a>` : '';
       const fotoPulangLink = item.fotoPulangUrl && String(item.fotoPulangUrl).indexOf('http') === 0
@@ -5322,11 +6254,16 @@ function renderHrRekapAbsensi(data, rekap, start, end, nikFilter) {
           `).join('')}
         </div>`;
       }
-      html += `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1">
-        <div class="flex justify-between items-start border-b border-slate-200 pb-1 gap-2">
-          <div class="min-w-0 flex-1"><p class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(item.nama)}</p>
-            <p class="text-[9px] text-slate-500 truncate">${escapeHtml(item.nik)} · ${escapeHtml(formatDateDisplay(item.tanggal))}</p></div>
-          <span class="${badgeColor} text-[9px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0">${escapeHtml(item.tipeMasuk || '-')}</span>
+      html += `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+        <div class="flex justify-between items-start border-b border-slate-200 pb-1.5 gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(item.nama)}</p>
+            <p class="text-[9px] text-slate-500 truncate">${escapeHtml(item.nik)} · ${escapeHtml(formatDateDisplay(item.tanggal))}</p>
+          </div>
+          <div class="flex flex-col items-end gap-1 flex-shrink-0">
+            <span class="${badgeColor} text-[9px] font-extrabold px-2 py-0.5 rounded-full">${escapeHtml(item.tipeMasuk || '-')}</span>
+            ${item.belumPulang ? '<span class="rkh-tag rkh-tag-warn">Belum Pulang</span>' : ''}
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-1 text-[9px]">
           <div><p class="text-slate-400 text-[8px]">MASUK</p><p class="font-bold text-slate-700">${escapeHtml(item.jamMasuk)}</p></div>
@@ -5337,59 +6274,94 @@ function renderHrRekapAbsensi(data, rekap, start, end, nikFilter) {
           <div><p class="text-slate-400 text-[8px]">LEMBUR</p><p class="font-bold text-blue-600">${item.menitLembur}m</p></div>
         </div>
         ${izinKeluarHtml}
-        <div class="text-[9px] text-slate-500 flex flex-wrap gap-x-2 gap-y-1 pt-1 border-t border-slate-200">
-          <span class="truncate"><i class="fa-solid fa-building text-[8px]"></i> ${escapeHtml(item.cabangAbsen || '-')}</span>
+        <div class="text-[9px] text-slate-500 flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
+          <span class="rkh-tag rkh-tag-cab" title="Cabang terdaftar"><i class="fa-solid fa-id-badge text-[8px]"></i> ${escapeHtml(item.cabangUser || 'Tanpa Cabang')}</span>
+          ${crossBranch ? `<span class="rkh-tag rkh-tag-warn" title="Absen lintas cabang"><i class="fa-solid fa-right-left text-[8px]"></i> Absen: ${escapeHtml(item.cabangAbsen)}</span>` : (item.cabangAbsen ? `<span class="rkh-tag" title="Lokasi absen"><i class="fa-solid fa-building text-[8px]"></i> ${escapeHtml(item.cabangAbsen)}</span>` : '')}
           <span class="truncate"><i class="fa-solid fa-location-dot text-[8px]"></i> ${escapeHtml(item.lokasi || '-')}</span>
           ${fotoLink}${fotoPulangLink}
         </div>
       </div>`;
     });
-    html += `</div></div>`;
-  } else if (data.length > 200 && !nikFilter) {
-    html += `<div class="bg-blue-50 border border-blue-200 p-3 rounded-xl text-center mt-4">
-      <i class="fa-solid fa-circle-info text-primary text-lg mb-1"></i>
-      <p class="text-[11px] text-slate-600">Detail tidak ditampilkan karena terlalu banyak (<b>${data.length}</b> record). Silakan pilih karyawan di dropdown untuk melihat detail lengkap.</p></div>`;
+    html += `</div>`;
+    if (remain > 0) {
+      html += `<button type="button" onclick="showMoreRkhDetail()" class="rkh-more-btn">Tampilkan ${Math.min(remain, RKH_DETAIL_PAGE_SIZE)} Record Lagi (Sisa ${remain})</button>`;
+    }
+    html += `</div>`;
   }
+
   container.innerHTML = html;
 }
 
 function downloadRekapAbsensiHRCSV() {
   if ((!lastHrRekapData || lastHrRekapData.length === 0) && (!lastHrRekapSummary || lastHrRekapSummary.length === 0)) {
-    showToast("Tampilkan data terlebih dahulu atau tidak ada data untuk diunduh.", 'warning');
+    showToast("Tampilkan data terlebih dahulu atau tidak ada data sesuai filter untuk diunduh.", 'warning');
     return;
   }
   const btn = document.getElementById('btn-download-rekap-hr');
   setLoading(btn, true);
   setTimeout(() => {
+    const f = lastHrRekapFilterMeta || getRkhFilterState_();
     let csvContent = "\uFEFF";
-    const esc = (v) => { let s = (v === null || v === undefined || v === "") ? "-" : String(v); if (/^[=@]/.test(s) || /^[+\-][A-Za-z(@=]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const esc = (v) => {
+      let s = (v === null || v === undefined || v === "") ? "-" : String(v);
+      if (/^[=@]/.test(s) || /^[+\-][A-Za-z(@=]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    };
+    const cabLbl = f.cabang ? (f.cabang === RKH_EMPTY_VAL ? 'Tanpa Cabang' : f.cabang) : 'Semua Cabang';
+    csvContent += "=== INFO FILTER ===\n";
+    csvContent += `Periode,${esc(lastHrRekapStart + ' s/d ' + lastHrRekapEnd)}\n`;
+    csvContent += `Cabang,${esc(cabLbl)}\n`;
+    csvContent += `Basis Cabang,${esc(f.cabangMode === 'absen' ? 'Cabang Lokasi Absen' : (f.cabangMode === 'either' ? 'Keduanya (Profil / Lokasi)' : 'Cabang Terdaftar (Profil)'))}\n`;
+    csvContent += `Jabatan,${esc(f.role || 'Semua Jabatan')}\n`;
+    csvContent += `Shift,${esc(f.shift === RKH_EMPTY_VAL ? 'Tanpa Shift' : (f.shift || 'Semua Shift'))}\n`;
+    csvContent += `Status Akun,${esc(f.empStatus || 'Semua Status')}\n`;
+    csvContent += `Status Kehadiran,${esc(f.statusAbsen || 'Semua Record')}\n`;
+    csvContent += `Min Telat (m),${esc(f.minTelat || 0)}\n`;
+    csvContent += `Min Lembur (m),${esc(f.minLembur || 0)}\n`;
+    csvContent += `Kata Kunci,${esc(f.search || '-')}\n\n`;
+
+    if (lastHrRekapBranchSummary && lastHrRekapBranchSummary.length > 0) {
+      csvContent += "=== REKAP PER CABANG ===\n";
+      csvContent += "Cabang,Jumlah Karyawan,Total Hadir,Tepat Waktu,Hari Terlambat,Total Menit Terlambat,Hari Pulang Awal,Total Menit Pulang Awal,Total Menit Lembur,Belum Pulang,Total Durasi Keluar (Menit),Total Jam Kerja,Tingkat On-Time (%)\n";
+      lastHrRekapBranchSummary.forEach(b => {
+        csvContent += [esc(b.label), esc(b.totalKaryawan), esc(b.totalHadir), esc(b.hariTepatWaktu), esc(b.hariTerlambat), esc(b.totalMenitTelat), esc(b.hariPulangAwal), esc(b.totalMenitPulangAwal), esc(b.totalMenitLembur), esc(b.hariBelumPulang), esc(b.totalDurasiKeluar), esc(b.totalJamKerjaFormatted), esc(b.onTimeRate)].join(",") + "\n";
+      });
+      csvContent += "\n\n";
+    }
     if (lastHrRekapSummary.length > 0) {
       csvContent += "=== REKAP PER KARYAWAN ===\n";
-      csvContent += "NIK,Nama,Total Hadir,Hari Terlambat,Total Menit Terlambat,Hari Pulang Awal,Total Menit Pulang Awal,Total Menit Lembur,Total Durasi Keluar (Menit),Total Jam Kerja\n";
+      csvContent += "NIK,Nama,Cabang Terdaftar,Jabatan,Shift,Status Akun,Total Hadir,Tepat Waktu,Hari Terlambat,Total Menit Terlambat,Hari Pulang Awal,Total Menit Pulang Awal,Total Menit Lembur,Hari Belum Pulang,Total Durasi Keluar (Menit),Total Jam Kerja,Tingkat On-Time (%)\n";
       lastHrRekapSummary.forEach(r => {
-        csvContent += [esc(r.nik), esc(r.nama), esc(r.totalHadir), esc(r.hariTerlambat || 0), esc(r.totalMenitTelat), esc(r.hariPulangAwal || 0), esc(r.totalMenitPulangAwal), esc(r.totalMenitLembur), esc(r.totalDurasiKeluar), esc(r.totalJamKerjaFormatted || r.totalJamKerjaMins + " menit")].join(",") + "\n";
+        csvContent += [esc(r.nik), esc(r.nama), esc(r.cabang || 'Tanpa Cabang'), esc(r.role || '-'), esc(r.shift || '-'), esc(r.statusKaryawan || 'AKTIF'), esc(r.totalHadir), esc(r.hariTepatWaktu || 0), esc(r.hariTerlambat || 0), esc(r.totalMenitTelat), esc(r.hariPulangAwal || 0), esc(r.totalMenitPulangAwal), esc(r.totalMenitLembur), esc(r.hariBelumPulang || 0), esc(r.totalDurasiKeluar), esc(r.totalJamKerjaFormatted || formatJamMins_(r.totalJamKerjaMins)), esc(r.onTimeRate != null ? r.onTimeRate : 0)].join(",") + "\n";
       });
       csvContent += "\n\n";
     }
     if (lastHrRekapData.length > 0) {
       csvContent += "=== DETAIL ABSENSI ===\n";
-      csvContent += "NIK,Tanggal,Jam Masuk,Jam Keluar,Nama,Tipe Masuk,Tipe Keluar,Foto Masuk,Foto Pulang,Menit Terlambat,Menit Pulang Awal,Menit Lembur,Lokasi/Catatan,Koordinat,Cabang Absen,Durasi Keluar (Menit),Jam Kerja Efektif\n";
+      csvContent += "NIK,Tanggal,Jam Masuk,Jam Keluar,Status Pulang,Nama,Cabang Terdaftar,Cabang Lokasi Absen,Jabatan,Shift,Status Akun,Tipe Masuk,Tipe Keluar,Foto Masuk,Foto Pulang,Menit Terlambat,Menit Pulang Awal,Menit Lembur,Lokasi/Catatan,Koordinat,Durasi Keluar (Menit),Jam Kerja Efektif\n";
       lastHrRekapData.forEach(row => {
-        csvContent += [esc(row.nik), esc(row.tanggal), esc(row.jamMasuk), esc(row.jamKeluar), esc(row.nama), esc(row.tipeMasuk), esc(row.tipeKeluar), esc(row.fotoUrl), esc(row.fotoPulangUrl), esc(row.menitTerlambat), esc(row.menitPulangAwal), esc(row.menitLembur), esc(row.lokasi), esc(row.koordinat), esc(row.cabangAbsen), esc(row.durasiKeluarMenit), esc(row.jamKerjaEfektif)].join(",") + "\n";
+        csvContent += [esc(row.nik), esc(row.tanggal), esc(row.jamMasuk), esc(row.jamKeluar), esc(row.belumPulang ? 'BELUM PULANG' : 'LENGKAP'), esc(row.nama), esc(row.cabangUser || 'Tanpa Cabang'), esc(row.cabangAbsen || '-'), esc(row.role || '-'), esc(row.shift || '-'), esc(row.statusKaryawan || 'AKTIF'), esc(row.tipeMasuk), esc(row.tipeKeluar), esc(row.fotoUrl), esc(row.fotoPulangUrl), esc(row.menitTerlambat), esc(row.menitPulangAwal), esc(row.menitLembur), esc(row.lokasi), esc(row.koordinat), esc(row.durasiKeluarMenit), esc(row.jamKerjaEfektif)].join(",") + "\n";
       });
     }
+    const slug = (s) => String(s || '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+    const parts = ['Rekap_Absensi'];
+    if (f.cabang) parts.push(slug(cabLbl));
+    if (f.statusAbsen) parts.push(slug(f.statusAbsen));
+    if (f.nik) parts.push(slug(f.nik));
+    parts.push(lastHrRekapStart || 'export', 'sd', lastHrRekapEnd || 'export');
+
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.setAttribute("href", url);
-    link.setAttribute("download", `Rekap_Absensi_${lastHrRekapStart || 'export'}_sd_${lastHrRekapEnd || 'export'}.csv`);
+    link.setAttribute("download", `${parts.join('_')}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setLoading(btn, false);
-    showToast("Rekap berhasil diunduh", 'success');
-  }, 300);
+    showToast("Rekap terfilter berhasil diunduh", 'success');
+  }, 200);
 }
 
 // ============================================================
@@ -7050,15 +8022,26 @@ function switchHrTab(tab) {
     const first = new Date(today.getFullYear(), today.getMonth(), 1);
     const yearSel = document.getElementById('rkh-year');
     if (yearSel && yearSel.options.length <= 1) {
-      let yearOpts = '<option value="">-- Pilih --</option>';
-      for (let y = today.getFullYear(); y >= today.getFullYear() - 3; y--) {
+      let yearOpts = '<option value="">-- Pilih Tahun --</option>';
+      for (let y = today.getFullYear(); y >= today.getFullYear() - 4; y--) {
         yearOpts += `<option value="${y}">${y}</option>`;
       }
       yearSel.innerHTML = yearOpts;
     }
+    if (!globalKaryawanList || globalKaryawanList.length === 0) {
+      Promise.resolve(loadAllKaryawanHR(false)).catch(() => {});
+    }
+    if (!settingsLoaded && typeof loadAllSettingsHR === 'function') {
+      Promise.resolve(loadAllSettingsHR(false)).catch(() => {});
+    }
+    populateRkhDropdowns();
+    updateRkhCabangHint_();
     if (!document.getElementById('rkh-start').value) {
       document.getElementById('rkh-start').value = getLocalDateString(first);
-      document.getElementById('rkh-end').value = getLocalDateString();
+      document.getElementById('rkh-end').value = getLocalDateString(new Date(today.getFullYear(), today.getMonth() + 1, 0));
+      const mEl = document.getElementById('rkh-month');
+      if (mEl) mEl.value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+      updateRkhQuickActive_('month');
       loadHrRekapAbsensi(false);
     }
   }
