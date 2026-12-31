@@ -583,8 +583,21 @@ body.nav-solo #bottom-nav{justify-content:center;}
 #hr-panel-page [id^="hr-sec-"] input:focus,#hr-panel-page [id^="hr-sec-"] select:focus,#hr-panel-page [id^="hr-sec-"] textarea:focus{
   background-color:#fff;border-color:var(--brand);box-shadow:0 0 0 4px rgba(var(--pc),.13);outline:0}
 #hr-panel-page [id^="hr-sec-"] select{
-  -webkit-appearance:none;appearance:none;padding-right:2.3rem;cursor:pointer;background-repeat:no-repeat;background-position:right .85rem center;background-size:.9rem;
+  -webkit-appearance:none;appearance:none;padding-right:2.4rem!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;background-repeat:no-repeat;background-position:right .85rem center;background-size:.9rem;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364809b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E")}
+#hr-panel-page [id^="hr-sec-"] select:disabled{opacity:.72;cursor:not-allowed}
+#hrtab-container>button.hidden{display:none!important}
+#hr-role-scope-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:.55rem;font-size:.69rem;font-weight:700;line-height:1.15;border:1px solid #bae6fd;background:#f0f9ff;color:#075985}
+#hr-role-scope-badge.scope-main{border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+#hr-role-scope-badge.hidden{display:none!important}
+html.dark #hr-role-scope-badge{border-color:rgba(56,189,248,.35);background:rgba(14,165,233,.14);color:#7dd3fc}
+html.dark #hr-role-scope-badge.scope-main{border-color:rgba(129,140,248,.35);background:rgba(99,102,241,.16);color:#c7d2fe}
+#add-role-hint{font-size:.68rem;line-height:1.35;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.7rem;padding:.45rem .65rem}
+#add-role-hint.hint-branch{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+#add-role-hint.hint-main{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+html.dark #add-role-hint{background:rgba(30,41,59,.6);border-color:rgba(71,85,105,.55);color:#cbd5e1}
+html.dark #add-role-hint.hint-branch{background:rgba(14,165,233,.14);border-color:rgba(56,189,248,.35);color:#bae6fd}
+html.dark #add-role-hint.hint-main{background:rgba(99,102,241,.16);border-color:rgba(129,140,248,.35);color:#c7d2fe}
 #hr-panel-page input[type=date]::-webkit-calendar-picker-indicator,#hr-panel-page input[type=month]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.55;transition:opacity .2s}
 #hr-panel-page input[type=date]::-webkit-calendar-picker-indicator:hover,#hr-panel-page input[type=month]::-webkit-calendar-picker-indicator:hover{opacity:1}
 #rkh-month{color:#17314a}
@@ -1260,7 +1273,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="hr-panel-page" class="hidden flex-1 flex-col bg-[#f8fafc] overflow-x-clip">
   <div class="bg-white pt-6 pb-2 px-4 shadow-sm sticky top-0 z-10 max-w-3xl mx-auto w-full">
     <h1 class="text-xl font-extrabold text-slate-800 leading-tight">HR Admin Portal Pro</h1>
-    <p class="text-xs text-slate-500 mb-3">Pusat Kendali Shift, Lembur & Kehadiran</p>
+    <p class="text-xs text-slate-500 mb-3 flex flex-wrap items-center gap-2"><span>Pusat Kendali Shift, Lembur & Kehadiran</span><span id="hr-role-scope-badge" class="hidden"><i class="fa-solid fa-building-shield"></i><span id="hr-role-scope-text"></span></span></p>
     <div class="relative flex items-center min-w-0">
       <button onclick="scrollContainer('hrtab-container', -150)" class="absolute left-0 z-10 bg-white/90 shadow-md border rounded-full w-6 h-6 flex items-center justify-center text-xs text-slate-600 flex-shrink-0"><i class="fa-solid fa-chevron-left"></i></button>
       <div id="hrtab-container" class="flex overflow-x-auto custom-scroll space-x-2 pb-2 px-6 w-full cursor-grab min-w-0">
@@ -1318,9 +1331,10 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="space-y-3">
             <div><label class="text-[10px] text-slate-500 font-bold block mb-1">URL FOTO PROFIL</label><input type="url" id="add-foto" placeholder="https://..." class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50"></div>
             <div class="grid grid-cols-2 gap-2">
-              <div><label class="text-[10px] text-slate-500 font-bold block mb-1">ROLE</label><select id="add-role" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50"><option value="Karyawan">Karyawan</option><option value="HR Admin">HR Admin</option></select></div>
-              <div><label class="text-[10px] text-slate-500 font-bold block mb-1">CABANG</label><select id="add-cabang-select" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50"><option value="">Pilih Cabang</option></select></div>
+              <div><label class="text-[10px] text-slate-500 font-bold block mb-1">ROLE *</label><select id="add-role" onchange="onAddRoleChange_()" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50"><option value="Karyawan">Karyawan</option><option value="Admin Cabang">Admin Cabang</option><option value="Admin Utama">Admin Utama</option></select></div>
+              <div><label class="text-[10px] text-slate-500 font-bold block mb-1">CABANG <span id="cabang-required-star" class="hidden text-red-500">*</span></label><select id="add-cabang-select" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50"><option value="">Pilih Cabang</option></select></div>
             </div>
+            <p id="add-role-hint">Karyawan: akses absensi, izin, lembur, dan riwayat pribadi.</p>
             <div><label class="text-[10px] text-slate-500 font-bold block mb-1">STATUS AKUN</label><select id="add-status" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50 font-bold text-emerald-700"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select></div>
             <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 space-y-2">
               <label class="text-[10px] text-amber-900 font-extrabold block"><i class="fa-solid fa-business-time"></i> ATURAN SHIFT *</label>
@@ -1364,6 +1378,12 @@ document.addEventListener('DOMContentLoaded',function(){
               <option value="">Semua Status</option>
               <option value="AKTIF">Aktif</option>
               <option value="NONAKTIF">Nonaktif</option>
+            </select>
+            <select id="filter-role-karyawan" onchange="filterKaryawanList()" class="flex-1 min-w-0 px-2 py-2 border rounded-xl text-xs bg-slate-50 font-bold truncate">
+              <option value="">Semua Role</option>
+              <option value="Karyawan">Karyawan</option>
+              <option value="Admin Cabang">Admin Cabang</option>
+              <option value="Admin Utama">Admin Utama</option>
             </select>
           </div>
           <div class="flex gap-2 w-full">
@@ -2131,7 +2151,7 @@ document.addEventListener('DOMContentLoaded',function(){
 // ============================================================
 // KONFIGURASI = TEMPEL DISINI
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4TwReh8IUZkNn_b7AjPgfrth_M34iC-9S6Pl1GWKxAtM379vPF4eKSu2kf8aGWrG_3g/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWX4OZzadMQjstG7Tv9cX4nqZeUrDjRp_y2rx8Y4gkxKyBF2Ly_aG_2RtpO_MuGK0wCg/exec";
 const SETTINGS_CACHE_KEY = 'hris_settings_cache_v2';
 const SETTINGS_CACHE_TTL_MS = 5 * 60 * 1000;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
@@ -2575,12 +2595,166 @@ function checkLoginSession() {
   }
 }
 
+const MAIN_ADMIN_ONLY_HR_TABS = ['laporan','pengaturan','lembur-rule','cabang','perusahaan','hari-libur','analytics'];
+function normalizeRoleClient_(role) {
+  const r = String(role || '').trim();
+  const rl = r.toLowerCase();
+  if (rl === 'admin utama' || rl === 'super admin' || rl === 'hr admin' || rl === 'admin') return 'Admin Utama';
+  if (rl === 'admin cabang' || rl === 'branch admin') return 'Admin Cabang';
+  return r || 'Karyawan';
+}
+function isMainAdmin_() {
+  if (!currentUser) return false;
+  if (typeof currentUser.isMainAdmin === 'boolean') return currentUser.isMainAdmin;
+  return normalizeRoleClient_(currentUser.role) === 'Admin Utama';
+}
+function isBranchAdmin_() {
+  if (!currentUser) return false;
+  if (typeof currentUser.isBranchAdmin === 'boolean') return currentUser.isBranchAdmin;
+  return normalizeRoleClient_(currentUser.role) === 'Admin Cabang';
+}
+function getManagedCabang_() {
+  if (!currentUser) return '';
+  return String(currentUser.managedCabang || currentUser.cabang || '').trim();
+}
+function ensureSelectOption_(sel, val, label) {
+  if (!sel || !val) return;
+  const exists = Array.from(sel.options).some(o => o.value.toLowerCase() === String(val).toLowerCase());
+  if (!exists) {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = label || val;
+    sel.appendChild(opt);
+  }
+}
+function onAddRoleChange_() {
+  const roleEl = document.getElementById('add-role');
+  const cabEl = document.getElementById('add-cabang-select');
+  const starEl = document.getElementById('cabang-required-star');
+  const hintEl = document.getElementById('add-role-hint');
+  if (!roleEl) return;
+  const val = normalizeRoleClient_(roleEl.value);
+  if (isBranchAdmin_()) {
+    const mc = getManagedCabang_();
+    if (starEl) starEl.classList.remove('hidden');
+    if (cabEl) cabEl.required = true;
+    if (hintEl) {
+      hintEl.className = 'hint-branch';
+      hintEl.textContent = mc
+        ? `Akun Anda (Admin Cabang) hanya dapat menambah dan mengubah data Karyawan di cabang ${mc}.`
+        : 'Akun Admin Cabang belum memiliki cabang tugas. Hubungi Admin Utama.';
+    }
+    return;
+  }
+  const needCab = val === 'Admin Cabang';
+  if (starEl) starEl.classList.toggle('hidden', !needCab);
+  if (cabEl) cabEl.required = needCab;
+  if (hintEl) {
+    if (val === 'Admin Utama') {
+      hintEl.className = 'hint-main';
+      hintEl.textContent = 'Admin Utama: akses penuh seluruh cabang, master data, payroll, pengumuman, dan hapus karyawan.';
+    } else if (val === 'Admin Cabang') {
+      hintEl.className = 'hint-branch';
+      hintEl.textContent = 'Admin Cabang: hanya dapat melihat, menambah, mengubah data karyawan, serta memproses pengajuan di cabang tugas yang dipilih.';
+    } else {
+      hintEl.className = '';
+      hintEl.textContent = 'Karyawan: akses absensi, izin, lembur, slip gaji, dan riwayat pribadi.';
+    }
+  }
+}
+function lockRkhCabangForBranchAdmin_() {
+  const rkhCab = document.getElementById('rkh-cabang');
+  const rkhMode = document.getElementById('rkh-cabang-mode');
+  if (isBranchAdmin_()) {
+    const mc = getManagedCabang_();
+    if (rkhCab) {
+      if (mc) {
+        ensureSelectOption_(rkhCab, mc, mc);
+        const match = Array.from(rkhCab.options).find(o => o.value.toLowerCase() === mc.toLowerCase());
+        if (match) rkhCab.value = match.value;
+      }
+      rkhCab.disabled = true;
+      rkhCab.title = mc ? `Terkunci untuk cabang ${mc}` : 'Admin Cabang belum memiliki cabang tugas';
+    }
+    if (rkhMode) {
+      rkhMode.value = 'user';
+      rkhMode.disabled = true;
+      rkhMode.title = 'Admin Cabang terkunci ke cabang terdaftar karyawan';
+    }
+  } else {
+    if (rkhCab) { rkhCab.disabled = false; rkhCab.title = ''; }
+    if (rkhMode) { rkhMode.disabled = false; rkhMode.title = ''; }
+  }
+}
+function applyRoleScopedUI_() {
+  if (!currentUser) return;
+  const branchAdm = isBranchAdmin_();
+  const mainAdm = isMainAdmin_();
+  const mc = getManagedCabang_();
+
+  const scopeBadge = document.getElementById('hr-role-scope-badge');
+  const scopeText = document.getElementById('hr-role-scope-text');
+  if (scopeBadge && scopeText) {
+    if (branchAdm) {
+      scopeBadge.className = '';
+      scopeText.textContent = mc ? `Admin Cabang · ${mc}` : 'Admin Cabang · Belum Diatur';
+    } else if (mainAdm) {
+      scopeBadge.className = 'scope-main';
+      scopeText.textContent = 'Admin Utama · Semua Cabang';
+    } else {
+      scopeBadge.className = 'hidden';
+    }
+  }
+
+  MAIN_ADMIN_ONLY_HR_TABS.forEach(t => {
+    const btn = document.getElementById('hrtab-' + t);
+    if (btn) btn.classList.toggle('hidden', branchAdm);
+  });
+
+  const addRoleEl = document.getElementById('add-role');
+  const addCabEl = document.getElementById('add-cabang-select');
+  const filterCabEl = document.getElementById('filter-cabang-karyawan');
+  const filterRoleEl = document.getElementById('filter-role-karyawan');
+  if (branchAdm) {
+    if (addRoleEl) { addRoleEl.value = 'Karyawan'; addRoleEl.disabled = true; addRoleEl.title = 'Admin Cabang hanya dapat mengelola role Karyawan'; }
+    if (addCabEl) {
+      if (mc) {
+        ensureSelectOption_(addCabEl, mc, mc);
+        const match = Array.from(addCabEl.options).find(o => o.value.toLowerCase() === mc.toLowerCase());
+        if (match) addCabEl.value = match.value;
+      }
+      addCabEl.disabled = true;
+      addCabEl.title = mc ? `Terkunci untuk cabang ${mc}` : 'Admin Cabang belum memiliki cabang tugas';
+    }
+    if (filterCabEl) {
+      if (mc) {
+        ensureSelectOption_(filterCabEl, mc, mc);
+        const match = Array.from(filterCabEl.options).find(o => o.value.toLowerCase() === mc.toLowerCase());
+        if (match) filterCabEl.value = match.value;
+      }
+      filterCabEl.disabled = true;
+    }
+    if (filterRoleEl) { filterRoleEl.value = ''; filterRoleEl.classList.add('hidden'); }
+  } else {
+    if (addRoleEl) { addRoleEl.disabled = false; addRoleEl.title = ''; }
+    if (addCabEl) { addCabEl.disabled = false; addCabEl.title = ''; }
+    if (filterCabEl) filterCabEl.disabled = false;
+    if (filterRoleEl) filterRoleEl.classList.remove('hidden');
+  }
+  lockRkhCabangForBranchAdmin_();
+  onAddRoleChange_();
+}
+
 function mergeServerUser(u) {
   if (!u || !currentUser) return;
-  const hrChanged = !!currentUser.isHr !== !!u.isHr;
+  const scopeChanged =
+    !!currentUser.isHr !== !!u.isHr ||
+    isMainAdmin_() !== (typeof u.isMainAdmin === 'boolean' ? u.isMainAdmin : normalizeRoleClient_(u.role) === 'Admin Utama') ||
+    isBranchAdmin_() !== (typeof u.isBranchAdmin === 'boolean' ? u.isBranchAdmin : normalizeRoleClient_(u.role) === 'Admin Cabang') ||
+    String(currentUser.managedCabang || '').toLowerCase() !== String(u.managedCabang || u.cabang || '').toLowerCase();
   currentUser = Object.assign({}, currentUser, u);
   try { localStorage.setItem('absenPro_user', JSON.stringify(currentUser)); } catch (eLS) {}
-  if (hrChanged && document.getElementById('beranda-page') && !document.getElementById('beranda-page').classList.contains('hidden')) location.reload();
+  if (scopeChanged && document.getElementById('beranda-page') && !document.getElementById('beranda-page').classList.contains('hidden')) location.reload();
 }
 
 let heartbeatTimer = null;
@@ -2684,7 +2858,8 @@ function resetLoginForm() {
 // ============================================================
 function setupDashboard() {
   document.getElementById('user-name').innerText = currentUser.nama;
-  document.getElementById('user-role').innerText = currentUser.role;
+  const displayRole = normalizeRoleClient_(currentUser.roleNormalized || currentUser.role);
+  document.getElementById('user-role').innerText = (isBranchAdmin_() && getManagedCabang_()) ? `${displayRole} · ${getManagedCabang_()}` : displayRole;
   renderUserAvatar(currentUser.nama, currentUser.foto);
   document.getElementById('login-page').classList.add('hidden');
   document.getElementById('bottom-nav').classList.remove('hidden');
@@ -2715,6 +2890,7 @@ function setupDashboard() {
     document.getElementById('absensi-hari-ini-section').classList.add('hidden');
     document.getElementById('karyawan-spacer').classList.remove('hidden');
   }
+  applyRoleScopedUI_();
   attachInactivityListeners();
   resetInactivityTimer();
   startHeartbeat();
@@ -4580,6 +4756,7 @@ function loadAllSettingsHR(forceRefresh) {
     }
     settingsLoaded = true;
     setCached('settingsData', data, undefined, LONG_CACHE_TTL);
+    if (typeof applyRoleScopedUI_ === 'function') applyRoleScopedUI_();
     if (typeof populateRkhDropdowns === 'function') populateRkhDropdowns();
   }
   if (!forceRefresh) {
@@ -4960,6 +5137,7 @@ function renderKaryawanList(data) {
   }
   const badge = document.getElementById('karyawan-total-badge');
   if(badge) badge.classList.remove('hidden');
+  if (typeof applyRoleScopedUI_ === 'function') applyRoleScopedUI_();
   if (typeof populateRkhDropdowns === 'function') populateRkhDropdowns();
   filterKaryawanList();
 }
@@ -4968,16 +5146,19 @@ function filterKaryawanList() {
   const kw = document.getElementById('search-karyawan').value.toLowerCase().trim();
   const sortVal = document.getElementById('sort-karyawan').value;
   const filterCabangEl = document.getElementById('filter-cabang-karyawan');
-  const filterCabang = filterCabangEl ? filterCabangEl.value.toLowerCase().trim() : '';
+  const filterCabang = (isBranchAdmin_() ? getManagedCabang_() : (filterCabangEl ? filterCabangEl.value : '')).toLowerCase().trim();
   const filterStatusEl = document.getElementById('filter-status-karyawan');
   const filterStatus = filterStatusEl ? filterStatusEl.value : '';
+  const filterRoleEl = document.getElementById('filter-role-karyawan');
+  const filterRole = (isBranchAdmin_() || !filterRoleEl) ? '' : filterRoleEl.value;
   const statusOf = k => String(k.status || 'AKTIF').toUpperCase().trim() === 'AKTIF' ? 'AKTIF' : 'NONAKTIF';
 
   filteredKaryawanData = globalKaryawanList.filter(k => {
     const matchKw = (k.nama || '').toLowerCase().includes(kw) || (k.nik || '').toLowerCase().includes(kw);
     const matchCabang = filterCabang === '' || (k.cabang || '').toLowerCase().trim() === filterCabang;
     const matchStatus = filterStatus === '' || statusOf(k) === filterStatus;
-    return matchKw && matchCabang && matchStatus;
+    const matchRole = filterRole === '' || normalizeRoleClient_(k.roleNormalized || k.role) === filterRole;
+    return matchKw && matchCabang && matchStatus && matchRole;
   });
 
   filteredKaryawanData.sort((a, b) => {
@@ -5033,8 +5214,16 @@ function renderKaryawanPage() {
   }
 
   let html = "";
+  const canDeleteAny = isMainAdmin_();
   pageData.forEach((k, idx) => {
     const isActive = String(k.status || 'AKTIF').toUpperCase().trim() === 'AKTIF';
+    const normRole = normalizeRoleClient_(k.roleNormalized || k.role);
+    const canManage = k.canManage !== false && (canDeleteAny || normRole === 'Karyawan');
+    const roleBadge = normRole === 'Admin Utama'
+      ? `<span class="text-[8px] bg-indigo-100 text-indigo-700 font-bold px-1.5 py-0.5 rounded ml-1 whitespace-nowrap">ADMIN UTAMA</span>`
+      : (normRole === 'Admin Cabang'
+        ? `<span class="text-[8px] bg-sky-100 text-sky-700 font-bold px-1.5 py-0.5 rounded ml-1 whitespace-nowrap">ADMIN CABANG</span>`
+        : '');
     const statusBadge = isActive
       ? `<span class="text-[8px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded ml-1">AKTIF</span>`
       : `<span class="text-[8px] bg-red-100 text-red-700 font-bold px-1.5 py-0.5 rounded ml-1">NONAKTIF</span>`;
@@ -5045,14 +5234,14 @@ function renderKaryawanPage() {
       <div class="flex items-center space-x-2.5 min-w-0 flex-1">
         <div id="item-avatar-${idx}" class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0"></div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold text-slate-800 truncate flex items-center">${escapeHtml(k.nama)} ${statusBadge}${resignBadge}</p>
-          <p class="text-[10px] text-slate-400 truncate">NIK: ${escapeHtml(k.nik)} | Shift: ${escapeHtml(k.shift || '-')}</p>
+          <p class="text-xs font-bold text-slate-800 truncate flex items-center flex-wrap gap-y-0.5">${escapeHtml(k.nama)} ${roleBadge}${statusBadge}${resignBadge}</p>
+          <p class="text-[10px] text-slate-400 truncate">NIK: ${escapeHtml(k.nik)} | Cabang: ${escapeHtml(k.cabang || '-')} | Shift: ${escapeHtml(k.shift || '-')}</p>
         </div>
       </div>
       <div class="flex items-center space-x-1 flex-shrink-0">
-        <button data-kar-edit="${escapeHtml(k.nik)}" class="p-2 text-amber-500 hover:bg-amber-100 rounded-lg text-xs transition-colors" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-        <button data-kar-reset="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" class="p-2 text-sky-600 hover:bg-sky-100 rounded-lg text-xs transition-colors" title="Reset sesi login (paksa keluar dari perangkat)"><i class="fa-solid fa-right-from-bracket"></i></button>
-        <button data-kar-del="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" class="p-2 text-red-500 hover:bg-red-100 rounded-lg text-xs transition-colors" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+        ${canManage ? `<button data-kar-edit="${escapeHtml(k.nik)}" class="p-2 text-amber-500 hover:bg-amber-100 rounded-lg text-xs transition-colors" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+        <button data-kar-reset="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" class="p-2 text-sky-600 hover:bg-sky-100 rounded-lg text-xs transition-colors" title="Reset sesi login (paksa keluar dari perangkat)"><i class="fa-solid fa-right-from-bracket"></i></button>` : ''}
+        ${canDeleteAny ? `<button data-kar-del="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" class="p-2 text-red-500 hover:bg-red-100 rounded-lg text-xs transition-colors" title="Hapus"><i class="fa-solid fa-trash"></i></button>` : ''}
       </div></div>`;
   });
 
@@ -5142,6 +5331,16 @@ function handleSaveKaryawan(e) {
     showToast("Shift Utama wajib dipilih untuk aturan 'Selalu Sama'!", 'error');
     return;
   }
+  const roleVal = isBranchAdmin_() ? 'Karyawan' : document.getElementById('add-role').value;
+  const cabangVal = isBranchAdmin_() ? getManagedCabang_() : document.getElementById('add-cabang-select').value;
+  if (roleVal === 'Admin Cabang' && !cabangVal) {
+    showToast("Cabang wajib dipilih untuk akun Admin Cabang!", 'error');
+    return;
+  }
+  if (isBranchAdmin_() && !cabangVal) {
+    showToast("Akun Admin Cabang belum memiliki cabang tugas. Hubungi Admin Utama.", 'error');
+    return;
+  }
   setLoading(btn, true);
   const nikVal = document.getElementById('add-nik').value;
   const namaVal = document.getElementById('add-nama').value;
@@ -5151,8 +5350,8 @@ function handleSaveKaryawan(e) {
     nik: nikVal,
     password: document.getElementById('add-pass').value,
     foto: document.getElementById('add-foto').value,
-    role: document.getElementById('add-role').value,
-    cabang: document.getElementById('add-cabang-select').value,
+    role: roleVal,
+    cabang: cabangVal,
     status: document.getElementById('add-status').value,
     shift: shiftVal,
     tipeAturanShift: tipeAturanShift,
@@ -5230,6 +5429,11 @@ function handleSaveKaryawan(e) {
 function editKaryawan(nik) {
   const k = globalKaryawanList.find(item => item.nik.toString() === nik.toString());
   if (!k) return;
+  const normRoleK = normalizeRoleClient_(k.roleNormalized || k.role);
+  if (isBranchAdmin_() && (k.canManage === false || normRoleK !== 'Karyawan')) {
+    showToast("Admin Cabang hanya dapat mengubah data Karyawan di cabangnya sendiri.", "error");
+    return;
+  }
   document.getElementById('edit-mode').value = 'edit';
   document.getElementById('form-karyawan-title').innerHTML = '<i class="fa-solid fa-user-pen text-amber-500"></i> Edit: ' + escapeHtml(k.nama);
   document.getElementById('btn-cancel-edit').classList.remove('hidden');
@@ -5241,8 +5445,17 @@ function editKaryawan(nik) {
   document.getElementById('add-pass').required = false;
   document.getElementById('pass-required-star').classList.add('hidden');
   document.getElementById('add-foto').value = k.foto || '';
-  document.getElementById('add-role').value = k.role || 'Karyawan';
-  document.getElementById('add-cabang-select').value = k.cabang || '';
+  const roleSel = document.getElementById('add-role');
+  roleSel.value = normRoleK === 'Admin Utama' || normRoleK === 'Admin Cabang' ? normRoleK : 'Karyawan';
+  const cabSel = document.getElementById('add-cabang-select');
+  if (k.cabang) ensureSelectOption_(cabSel, k.cabang, k.cabang);
+  cabSel.value = k.cabang || '';
+  if (isBranchAdmin_()) {
+    roleSel.value = 'Karyawan';
+    roleSel.disabled = true;
+    cabSel.disabled = true;
+  }
+  onAddRoleChange_();
   document.getElementById('add-status').value = k.status || 'AKTIF';
   document.getElementById('add-aturan-shift').value = k.tipeAturanShift || 'Selalu Sama';
   toggleAturanShiftUI();
@@ -5309,6 +5522,7 @@ function resetFormKaryawan() {
   toggleAturanShiftUI();
   document.getElementById('add-shift-select').value = '';
   document.getElementById('add-tgljoin').value = getLocalDateString();
+  applyRoleScopedUI_();
 }
 
 async function resetSesiKaryawan(nik, nama) {
@@ -5319,6 +5533,10 @@ async function resetSesiKaryawan(nik, nama) {
 }
 
 async function deleteKaryawan(nik, nama) {
+  if (!isMainAdmin_()) {
+    showToast("Hanya Admin Utama yang dapat menghapus karyawan.", "error");
+    return;
+  }
   if (await uiConfirm(`Hapus karyawan ${nama} (${nik})?`)) {
     fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteKaryawan", nik: nik }) })
       .then(res => res.json()).then(res => {
@@ -5522,6 +5740,7 @@ function populateRkhDropdowns() {
     }
     cabangSel.innerHTML = html;
     if (prev && Array.from(cabangSel.options).some(o => o.value === prev)) cabangSel.value = prev;
+    if (typeof lockRkhCabangForBranchAdmin_ === 'function') lockRkhCabangForBranchAdmin_();
   }
 
   if (roleSel) {
@@ -5748,7 +5967,12 @@ function updateRkhCabangHint_() {
   const cabSel = document.getElementById('rkh-cabang');
   if (!hint || !modeSel || !cabSel) return;
   const active = Boolean(cabSel.value);
-  modeSel.disabled = !active;
+  if (isBranchAdmin_()) {
+    modeSel.value = 'user';
+    modeSel.disabled = true;
+  } else {
+    modeSel.disabled = !active;
+  }
   hint.classList.toggle('hidden', !active);
   if (active) {
     const mode = modeSel.value;
@@ -5760,12 +5984,14 @@ function updateRkhCabangHint_() {
 
 function resetRkhFilters() {
   ['rkh-cabang','rkh-role','rkh-shift','rkh-nik','rkh-emp-status','rkh-status-absen','rkh-search','rkh-min-telat','rkh-min-lembur'].forEach(id => {
+    if (id === 'rkh-cabang' && isBranchAdmin_()) return;
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
   const modeEl = document.getElementById('rkh-cabang-mode'); if (modeEl) modeEl.value = 'user';
   const sortEl = document.getElementById('rkh-sort'); if (sortEl) sortEl.value = 'nama_asc';
   const viewEl = document.getElementById('rkh-view'); if (viewEl) viewEl.value = 'all';
+  if (typeof lockRkhCabangForBranchAdmin_ === 'function') lockRkhCabangForBranchAdmin_();
   updateRkhCabangHint_();
   refreshRkhEmployeeOptions_();
   lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
@@ -5773,6 +5999,7 @@ function resetRkhFilters() {
 }
 
 function clearSingleRkhFilter(key) {
+  if (key === 'cabang' && isBranchAdmin_()) return;
   const map = {
     cabang: 'rkh-cabang', cabangMode: 'rkh-cabang-mode', role: 'rkh-role', shift: 'rkh-shift',
     nik: 'rkh-nik', empStatus: 'rkh-emp-status', statusAbsen: 'rkh-status-absen',
@@ -5780,6 +6007,7 @@ function clearSingleRkhFilter(key) {
   };
   const el = document.getElementById(map[key]);
   if (el) el.value = key === 'cabangMode' ? 'user' : '';
+  if (typeof lockRkhCabangForBranchAdmin_ === 'function') lockRkhCabangForBranchAdmin_();
   if (key === 'cabang' || key === 'role' || key === 'shift' || key === 'empStatus') refreshRkhEmployeeOptions_();
   updateRkhCabangHint_();
   lastHrRekapDetailLimit = RKH_DETAIL_PAGE_SIZE;
@@ -5787,6 +6015,7 @@ function clearSingleRkhFilter(key) {
 }
 
 function selectRkhBranchQuick(branchVal) {
+  if (isBranchAdmin_()) return;
   const cabSel = document.getElementById('rkh-cabang');
   if (!cabSel) return;
   const target = branchVal === '__EMPTY__' ? RKH_EMPTY_VAL : branchVal;
@@ -5826,7 +6055,7 @@ function renderRkhActiveChips_(f) {
     TEPAT_WAKTU: 'Tepat Waktu', TERLAMBAT: 'Terlambat', PULANG_AWAL: 'Pulang Awal',
     LEMBUR: 'Lembur > 0m', BELUM_PULANG: 'Belum Pulang', IZIN_KELUAR: 'Ada Izin Keluar', LENGKAP: 'Lengkap'
   };
-  if (f.cabang) chips.push({ key: 'cabang', label: `Cabang: ${cabLbl} (${modeLbl})` });
+  if (f.cabang) chips.push({ key: 'cabang', label: `Cabang: ${cabLbl} (${modeLbl})`, locked: isBranchAdmin_() });
   if (f.role) chips.push({ key: 'role', label: `Jabatan: ${f.role}` });
   if (f.shift) chips.push({ key: 'shift', label: `Shift: ${f.shift === RKH_EMPTY_VAL ? '(Tanpa Shift)' : f.shift}` });
   if (f.nik) {
@@ -5849,7 +6078,9 @@ function renderRkhActiveChips_(f) {
       chipsEl.classList.add('hidden');
     } else {
       chipsEl.innerHTML = chips.map(c =>
-        `<span class="rkh-chip">${escapeHtml(c.label)}<button type="button" onclick="clearSingleRkhFilter('${c.key}')" aria-label="Hapus filter ${escapeHtml(c.label)}">&times;</button></span>`
+        c.locked
+          ? `<span class="rkh-chip" title="Terkunci sesuai cabang Admin Cabang">${escapeHtml(c.label)} <i class="fa-solid fa-lock text-[9px] opacity-70 ml-1" aria-hidden="true"></i></span>`
+          : `<span class="rkh-chip">${escapeHtml(c.label)}<button type="button" onclick="clearSingleRkhFilter('${c.key}')" aria-label="Hapus filter ${escapeHtml(c.label)}">&times;</button></span>`
       ).join('');
       chipsEl.classList.remove('hidden');
     }
@@ -6487,17 +6718,17 @@ function openGenericModal(menuName) {
     return;
   }
   document.getElementById('modal-tabs-bar').classList.remove('hidden');
-  document.getElementById('tab-btn-1').innerText = (menuName === 'Pengumuman' || menuName === 'Slip Gaji') && currentUser.isHr ? 'Buat Baru' : 'Pengajuan';
+  document.getElementById('tab-btn-1').innerText = (menuName === 'Pengumuman' || menuName === 'Slip Gaji') && isMainAdmin_() ? 'Buat Baru' : 'Pengajuan';
 
-  const needsKaryawanList = (menuName === 'Shift') || (menuName === 'Slip Gaji' && currentUser.isHr);
+  const needsKaryawanList = (menuName === 'Shift') || (menuName === 'Slip Gaji' && isMainAdmin_());
   if (needsKaryawanList && globalKaryawanList.length === 0) {
     const content = document.getElementById('modal-content');
     content.innerHTML = '<div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-blue-200 mb-2"></i><p class="text-xs text-slate-500">Memuat data karyawan...</p></div>';
     loadAllKaryawanHR(false)
       .then(() => {
         if (currentActiveMenu !== menuName) return;
-        if (menuName === 'Pengumuman') { markPengumumanAsRead(); switchModalTab(currentUser.isHr ? 1 : 2); }
-        else if (menuName === 'Slip Gaji' && !currentUser.isHr) switchModalTab(2);
+        if (menuName === 'Pengumuman') { markPengumumanAsRead(); switchModalTab(isMainAdmin_() ? 1 : 2); }
+        else if (menuName === 'Slip Gaji' && !isMainAdmin_()) switchModalTab(2);
         else switchModalTab(1);
       })
       .catch(err => {
@@ -6507,8 +6738,8 @@ function openGenericModal(menuName) {
     return;
   }
 
-  if (menuName === 'Pengumuman') { markPengumumanAsRead(); switchModalTab(currentUser.isHr ? 1 : 2); }
-  else if (menuName === 'Slip Gaji' && !currentUser.isHr) { switchModalTab(2); }
+  if (menuName === 'Pengumuman') { markPengumumanAsRead(); switchModalTab(isMainAdmin_() ? 1 : 2); }
+  else if (menuName === 'Slip Gaji' && !isMainAdmin_()) { switchModalTab(2); }
   else switchModalTab(1);
 }
 function closeGenericModal() { document.getElementById('generic-modal').classList.add('hidden'); }
@@ -6972,14 +7203,14 @@ function renderTab1(container) {
         <button type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-xl text-xs shadow-md">Kirim Laporan</button>
       </form>`;
   } else if (currentActiveMenu === 'Pengumuman') {
-    if (currentUser.isHr) {
+    if (isMainAdmin_()) {
       container.innerHTML = `<form onsubmit="submitPengumuman(event)" class="space-y-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
           <div><label class="text-[10px] font-bold text-slate-500 block mb-1">JUDUL *</label><input type="text" id="ann-judul" required class="w-full p-2 border rounded-xl text-xs bg-slate-50"></div>
           <div><label class="text-[10px] font-bold text-slate-500 block mb-1">ISI *</label><textarea id="ann-isi" required class="w-full p-2 border rounded-xl text-xs bg-slate-50 h-32"></textarea></div>
           <button type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-xl text-xs shadow-md">Broadcast</button>
         </form>`;
     } else {
-      // ✅ FIX #9: tampilkan pengumuman langsung untuk non-HR
+      // ✅ FIX #9: tampilkan pengumuman langsung untuk non-HR / Admin Cabang
       const list = globalPengumumanList.length > 0 ? globalPengumumanList : (getCached('pengumumanList') || []);
       if (!list.length) {
         container.innerHTML = '<div class="bg-white p-6 rounded-2xl shadow-sm text-center border border-slate-100"><i class="fa-regular fa-newspaper text-4xl text-primary mb-2"></i><h3 class="font-bold text-sm text-slate-800">Belum ada pengumuman</h3><p class="text-xs text-slate-500 mt-1">Pengumuman dari HR akan tampil di sini.</p></div>';
@@ -6988,7 +7219,7 @@ function renderTab1(container) {
       }
     }
   } else if (currentActiveMenu === 'Slip Gaji') {
-    if (currentUser.isHr) {
+    if (isMainAdmin_()) {
       let optKaryawan = '<option value="">Pilih Karyawan</option>';
       globalKaryawanList.forEach(k => {
         optKaryawan += `<option value="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" data-role="${escapeHtml(k.role)}">${escapeHtml(k.nama)}</option>`;
@@ -7079,7 +7310,7 @@ function renderTab2(container) {
       } else container.innerHTML = '<div class="text-center text-xs text-red-500 py-6">' + escapeHtml(res.message || 'Gagal memuat riwayat.') + '</div>';
     }).catch(() => { container.innerHTML = '<div class="text-center text-xs text-red-500 py-6">Gagal memuat data. Periksa koneksi lalu buka ulang menu ini.</div>'; });
   } else if (currentActiveMenu === 'Slip Gaji') {
-    const filterHtml = currentUser.isHr ? `<div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 mb-3">
+    const filterHtml = isMainAdmin_() ? `<div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 mb-3">
       <label class="text-[10px] font-bold text-slate-500 block mb-1">FILTER PERIODE (opsional)</label>
       <div class="flex gap-2">
         <input type="month" id="sg-filter-periode" onchange="loadSlipGajiList(true)" class="flex-1 min-w-0 p-2 border rounded-xl text-xs bg-slate-50 font-bold">
@@ -7115,7 +7346,7 @@ function renderPengumumanList(data, container) {
     html += `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2">
       <div class="border-b pb-1.5"><h4 class="font-bold text-sm text-primary leading-tight">${escapeHtml(item.judul)}</h4><p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.tgl)} | ${escapeHtml(item.pembuat)}</p></div>
       <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(item.isi)}</p>
-      ${currentUser.isHr ? `<div class="flex justify-end space-x-2 pt-2 border-t"><button data-ann-del="${escapeHtml(item.id)}" class="px-3 py-1 bg-red-100 text-red-600 text-[11px] font-bold rounded-lg">Hapus</button></div>` : ''}</div>`;
+      ${isMainAdmin_() ? `<div class="flex justify-end space-x-2 pt-2 border-t"><button data-ann-del="${escapeHtml(item.id)}" class="px-3 py-1 bg-red-100 text-red-600 text-[11px] font-bold rounded-lg">Hapus</button></div>` : ''}</div>`;
   });
   container.innerHTML = html + '</div>';
   container.querySelectorAll('[data-ann-del]').forEach(b => b.addEventListener('click', async () => {
@@ -7178,13 +7409,13 @@ function loadSlipGajiList(force) {
   if (!container) return;
   const filterEl = document.getElementById('sg-filter-periode');
   const periodeFilter = filterEl ? filterEl.value : '';
-  const ck = currentUser.nik + '|' + currentUser.isHr + '|' + periodeFilter;
+  const ck = currentUser.nik + '|' + isMainAdmin_() + '|' + periodeFilter;
   if (!force) {
     const cached = getCached('slipGajiList', ck);
     if (cached) { renderSlipGajiList(cached, container); return; }
   }
   container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin text-lg mb-1"></i><p>Memuat...</p></div>';
-  const url = `${APPS_SCRIPT_URL}?action=getSlipGaji&nik=${encodeURIComponent(currentUser.nik)}&isHr=${currentUser.isHr}${periodeFilter ? '&periode=' + encodeURIComponent(periodeFilter) : ''}`;
+  const url = `${APPS_SCRIPT_URL}?action=getSlipGaji&nik=${encodeURIComponent(currentUser.nik)}&isHr=${isMainAdmin_()}${periodeFilter ? '&periode=' + encodeURIComponent(periodeFilter) : ''}`;
   fetch(url).then(res => res.json()).then(res => {
     if (res.status === "success") {
       globalSlipList = res.data;
@@ -7214,7 +7445,7 @@ function renderSlipGajiList(data, container) {
       </div>
       <div class="border-t pt-2 flex justify-between items-center text-xs font-bold text-primary"><span>THP:</span><span class="text-sm font-black">Rp ${parseInt(item.takeHomePay||0).toLocaleString('id-ID')}</span></div>
       <div class="flex justify-end space-x-2 pt-2 border-t"><button data-slip-print="${escapeHtml(item.id)}" class="px-3 py-1 bg-primary text-white text-[11px] font-bold rounded-lg"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-        ${currentUser.isHr ? `<button data-slip-del="${escapeHtml(item.id)}" class="px-3 py-1 bg-red-100 text-red-600 text-[11px] font-bold rounded-lg">Hapus</button>` : ''}
+        ${isMainAdmin_() ? `<button data-slip-del="${escapeHtml(item.id)}" class="px-3 py-1 bg-red-100 text-red-600 text-[11px] font-bold rounded-lg">Hapus</button>` : ''}
       </div></div>`;
   });
   container.innerHTML = html + '</div>';
@@ -7984,11 +8215,16 @@ document.querySelectorAll('.custom-scroll').forEach(slider => {
 });
 
 function switchHrTab(tab) {
+  if (isBranchAdmin_() && MAIN_ADMIN_ONLY_HR_TABS.includes(tab)) {
+    tab = 'dashboard';
+    showToast("Menu ini khusus untuk Admin Utama.", "warning");
+  }
+  applyRoleScopedUI_();
   ['dashboard','karyawan','persetujuan','riwayat','izin-keluar','laporan','rekap-absen','pengaturan','lembur-rule','cabang','perusahaan','hari-libur','kuota-cuti','offboarding','analytics'].forEach(t => {
     const sec = document.getElementById('hr-sec-' + t);
     const btn = document.getElementById('hrtab-' + t);
     if (sec) sec.classList.add('hidden');
-    if (btn) btn.className = "px-4 py-1.5 text-xs font-bold bg-white border text-slate-500 rounded-full whitespace-nowrap transition flex-shrink-0";
+    if (btn) btn.className = `px-4 py-1.5 text-xs font-bold bg-white border text-slate-500 rounded-full whitespace-nowrap transition flex-shrink-0${(isBranchAdmin_() && MAIN_ADMIN_ONLY_HR_TABS.includes(t)) ? ' hidden' : ''}`;
   });
   document.getElementById('hr-sec-' + tab).classList.remove('hidden');
   document.getElementById('hrtab-' + tab).className = "px-4 py-1.5 text-xs font-bold bg-primary text-white rounded-full whitespace-nowrap transition flex-shrink-0";
